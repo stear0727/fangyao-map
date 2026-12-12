@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, ExternalLink, Plane } from "lucide-react";
+import { ArrowLeft, ExternalLink, Footprints, Plane } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { formatPrice, splitTitle, type RouteDay, type Tour } from "@/lib/data";
 import StreetViewButton from "./StreetViewButton";
@@ -15,6 +15,8 @@ export default function RoutePanel({
   focusDay,
   focusSeq,
   grid,
+  walking,
+  onStartWalk,
   onBack,
   onFocusDay,
   onFocusStop,
@@ -26,6 +28,8 @@ export default function RoutePanel({
   focusDay: number | null;
   focusSeq: number | null;
   grid: Record<number, string | null>;
+  walking: boolean;
+  onStartWalk: () => void;
   onBack: () => void;
   onFocusDay: (day: number | null) => void;
   onFocusStop: (seq: number, day: number) => void;
@@ -104,13 +108,24 @@ export default function RoutePanel({
             </span>
           ))}
         </h1>
-        <button
-          type="button"
-          onClick={click(() => onFocusDay(null))}
-          className="mt-2 text-[14px] font-bold text-ink-soft underline decoration-rule decoration-2 underline-offset-4 hover:text-ink"
-        >
-          地圖看全程路線
-        </button>
+        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+          <button
+            type="button"
+            onClick={click(onStartWalk)}
+            disabled={walking}
+            className="flex h-12 items-center gap-2 rounded-lg border-2 border-ink bg-yolk px-5 text-[17px] font-bold transition-transform active:scale-[0.98] disabled:opacity-50"
+          >
+            <Footprints aria-hidden size={20} strokeWidth={2.25} />
+            {walking ? "導覽中…" : "帶我走一遍"}
+          </button>
+          <button
+            type="button"
+            onClick={click(() => onFocusDay(null))}
+            className="text-[14px] font-bold text-ink-soft underline decoration-rule decoration-2 underline-offset-4 hover:text-ink"
+          >
+            地圖看全程路線
+          </button>
+        </div>
         <p className="mt-1 text-[13px] text-ink-mute">路線為景點之間的示意連線，實際順序依當地安排。</p>
       </header>
 

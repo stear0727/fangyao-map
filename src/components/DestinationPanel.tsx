@@ -161,7 +161,14 @@ export default function DestinationPanel({
         <div className="pointer-events-none sticky bottom-0 -mx-5 mt-auto px-5 pb-4 pt-6 lg:-mx-9 lg:px-9" style={{ background: "linear-gradient(to top, #fff 65%, transparent)" }}>
           <button
             type="button"
-            onClick={() => toursRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })}
+            onClick={() => {
+              // 只捲動面板本身，避免手機上整頁被捲動、地圖被推出畫面
+              const el = toursRef.current;
+              const panel = el?.closest("aside");
+              if (!el || !panel) return;
+              const top = el.getBoundingClientRect().top - panel.getBoundingClientRect().top + panel.scrollTop;
+              panel.scrollTo({ top, behavior: "smooth" });
+            }}
             className="pointer-events-auto flex h-14 w-full items-center justify-center gap-2 rounded-lg bg-ink text-[18px] font-bold text-white transition-transform active:scale-[0.98]"
           >
             看 {tours.length} 款{dest.name}行程

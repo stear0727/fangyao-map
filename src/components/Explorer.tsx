@@ -16,6 +16,7 @@ import HomePanel from "./HomePanel";
 import DestinationPanel from "./DestinationPanel";
 import RoutePanel from "./RoutePanel";
 import IndexTabs from "./IndexTabs";
+import TourPlayer from "./TourPlayer";
 import StreetViewDialog, { type StreetViewTarget } from "./StreetViewDialog";
 
 const GlobeMap = dynamic(() => import("./GlobeMap"), {
@@ -36,6 +37,8 @@ export default function Explorer() {
   const [focusDay, setFocusDay] = useState<number | null>(null);
   const [focusSeq, setFocusSeq] = useState<number | null>(null);
   const [streetView, setStreetView] = useState<StreetViewTarget | null>(null);
+  /** 「帶我走一遍」：off 沒在導覽；playing 自動前進；paused 停在目前這站 */
+  const [walk, setWalk] = useState<"off" | "playing" | "paused">("off");
   const [grid, setGrid] = useState<GridRefs>({});
   const [unsupported, setUnsupported] = useState(false);
   const [mapSmall, setMapSmall] = useState(false);
@@ -80,6 +83,14 @@ export default function Explorer() {
   }, [destSlug, spotId, tourId, focusDay]);
 
   const scrollPanelTop = () => panelRef.current?.scrollTo({ top: 0, behavior: "smooth" });
+  /** 只捲動左側面板，不用 scrollIntoView（它也會捲動整頁，手機上會把地圖推出畫面） */
+  const scrollPanelTo = useCallback((id: string) => {
+    const panel = panelRef.current;
+    const el = document.getElementById(id);
+    if (!panel || !el) return;
+    const top = el.getBoundingClientRect().top - panel.getBoundingClientRect().top + panel.scrollTop;
+    panel.scrollTo({ top: Math.max(0, top - panel.clientHeight / 3), behavior: "smooth" });
+  }, []);
 
   const selectDest = useCallback((slug: string | null) => {
     setDestSlug(slug);
@@ -87,6 +98,7 @@ export default function Explorer() {
     setTourId(null);
     setFocusDay(null);
     setFocusSeq(null);
+    setWalk("off");
     setGrid({});
     scrollPanelTop();
   }, []);
@@ -95,6 +107,7 @@ export default function Explorer() {
     setTourId(id);
     setFocusDay(null);
     setFocusSeq(null);
+    setWalk("off");
     setGrid({});
     scrollPanelTop();
   }, []);
@@ -103,6 +116,7 @@ export default function Explorer() {
     setTourId(null);
     setFocusDay(null);
     setFocusSeq(null);
+    setWalk("off");
     setGrid({});
   }, []);
 
@@ -120,13 +134,60 @@ export default function Explorer() {
         const s = routeStops.find((x) => x.seq === seq);
         setFocusSeq(seq);
         if (s) setFocusDay(s.day);
-        document.getElementById(`stop-${seq}`)?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        scrollPanelTo(`stop-${seq}`);
       } else {
         setSpotId(id);
-        document.getElementById(`spot-${id}`)?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        scrollPanelTo(`spot-${id}`);
       }
     },
-    [tourId, routeStops],
+    [tourId, routeStops, scrollPanelTo],
+  );
+
+  // ---- 帶我走一遍 ----
+  const goToStop = useCallback(
+    (seq: number) => {
+      const s = routeStops.find((x) => x.seq === seq);
+      if (!s) return;
+      setFocusSeq(seq);
+      setFocusDay(s.day);
+      scrollPanelTo(`stop-${seq}`);
+    },
+    [routeStops, scrollPanelTo],
+  );
+
+  const startWalk = useCallback(() => {
+    if (!routeStops.length) return;
+    setWalk("playing");
+    goToStop(1);
+  }, [routeStops, goToStop]);
+
+  const stopWalk = useCallback(() => {
+    setWalk("off");
+    setFocusSeq(null);
+    setFocusDay(null);
+  }, []);
+
+  // 自動前進：飛過去約 3 秒，再停留約 4 秒；最後一站之後回到全程路線
+  useEffect(() => {
+    if (walk !== "playing" || focusSeq == null) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const timer = window.setTimeout(
+      () => {
+        if (focusSeq >= routeStops.length) stopWalk();
+        else goToStop(focusSeq + 1);
+      },
+      reduce ? 4500 : 7000,
+    );
+    return () => window.clearTimeout(timer);
+  }, [walk, focusSeq, routeStops.length, goToStop, stopWalk]);
+
+  const openStreetView = useCallback(
+    (t: StreetViewTarget) => {
+      // 看街景時先暫停導覽
+      setWalk((w) => (w === "playing" ? "paused" : w));
+      setStreetView(t);
+    },
+    [],
   );
 
   // ---- 地圖要畫什麼 ----
@@ -219,6 +280,19 @@ export default function Explorer() {
             onUnsupported={onUnsupported}
           />
           <IndexTabs active={destSlug} onSelect={selectDest} />
+          {walk !== "off" && route && focusStop && (
+            <TourPlayer
+              route={route}
+              stop={focusStop}
+              total={routeStops.length}
+              playing={walk === "playing"}
+              onToggle={() => setWalk((w) => (w === "playing" ? "paused" : "playing"))}
+              onPrev={() => goToStop(focusStop.seq - 1)}
+              onNext={() => goToStop(focusStop.seq + 1)}
+              onStop={stopWalk}
+              onStreetView={() => openStreetView(focusStop)}
+            />
+          )}
         </section>
       )}
 
@@ -261,16 +335,21 @@ export default function Explorer() {
             focusDay={focusDay}
             focusSeq={focusSeq}
             grid={stopGrid}
+            walking={walk !== "off"}
+            onStartWalk={startWalk}
             onBack={closeTour}
             onFocusDay={(d) => {
+              // 自己點某一天就結束導覽
+              setWalk("off");
               setFocusDay(d);
               setFocusSeq(null);
             }}
             onFocusStop={(seq, day) => {
+              // 導覽中點某一站：從那一站接著走
               setFocusSeq(seq);
               setFocusDay(day);
             }}
-            onStreetView={setStreetView}
+            onStreetView={openStreetView}
           />
         ) : dest ? (
           <DestinationPanel
@@ -281,7 +360,7 @@ export default function Explorer() {
             grid={grid}
             onBack={() => selectDest(null)}
             onSelectSpot={setSpotId}
-            onStreetView={setStreetView}
+            onStreetView={openStreetView}
             onOpenRoute={openTour}
           />
         ) : (

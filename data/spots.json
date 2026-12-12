@@ -1,0 +1,272 @@
+[
+  {
+    "id": "kiyomizu",
+    "destination": "kyoto",
+    "name": "清水寺",
+    "nameJa": "清水寺",
+    "romaji": "Kiyomizu-dera",
+    "lngLat": [
+      135.785,
+      34.9949
+    ],
+    "camera": {
+      "zoom": 16.2,
+      "pitch": 62,
+      "bearing": -30
+    },
+    "note": "懸空的清水舞台，俯瞰整個京都市街。",
+    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!4v1797090817919!6m8!1m7!1sCAoSFkNJSE0wb2dLRUlDQWdJRHF6YkNIYVE.!2m2!1d34.99478052430563!2d135.7846929948787!3f0!4f0!5f0.4000000000000002"
+  },
+  {
+    "id": "fushimi-inari",
+    "destination": "kyoto",
+    "name": "伏見稻荷大社",
+    "nameJa": "伏見稲荷大社",
+    "romaji": "Fushimi Inari Taisha",
+    "lngLat": [
+      135.7727,
+      34.9671
+    ],
+    "camera": {
+      "zoom": 16.2,
+      "pitch": 62,
+      "bearing": 70
+    },
+    "note": "上千座朱紅鳥居沿山而上。",
+    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!4v1797090965454!6m8!1m7!1sCAoSFkNJSE0wb2dLRUlDQWdJRHFxNld1UVE.!2m2!1d34.96719497552996!2d135.774346716273!3f0!4f0!5f0.4000000000000002"
+  },
+  {
+    "id": "tofukuji",
+    "destination": "kyoto",
+    "name": "東福寺",
+    "nameJa": "東福寺",
+    "romaji": "Tōfuku-ji",
+    "lngLat": [
+      135.774,
+      34.9763
+    ],
+    "camera": {
+      "zoom": 16.4,
+      "pitch": 60,
+      "bearing": 10
+    },
+    "note": "通天橋下的楓谷，京都賞楓名所。",
+    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!4v1797090917754!6m8!1m7!1sCAoSFkNJSE0wb2dLRUlDQWdJQzRwZG55RWc.!2m2!1d34.97669499947101!2d135.7736781901299!3f0!4f0!5f0.4000000000000002"
+  },
+  {
+    "id": "arashiyama",
+    "destination": "kyoto",
+    "name": "嵐山渡月橋",
+    "nameJa": "渡月橋",
+    "romaji": "Togetsukyō",
+    "lngLat": [
+      135.6778,
+      35.0127
+    ],
+    "camera": {
+      "zoom": 15.8,
+      "pitch": 60,
+      "bearing": -60
+    },
+    "note": "橫跨桂川的木橋，背後是整片嵐山。",
+    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!4v1797091226916!6m8!1m7!1sCAoSFkNJSE0wb2dLRUlDQWdJREJrY09fQWc.!2m2!1d35.01290080353899!2d135.6777069662064!3f0!4f0!5f0.4000000000000002"
+  },
+  {
+    "id": "byodoin",
+    "destination": "kyoto",
+    "name": "宇治平等院",
+    "nameJa": "平等院",
+    "romaji": "Byōdō-in",
+    "lngLat": [
+      135.8077,
+      34.8893
+    ],
+    "camera": {
+      "zoom": 16.4,
+      "pitch": 60,
+      "bearing": 0
+    },
+    "note": "十圓硬幣上的鳳凰堂，旁邊就是宇治抹茶街。",
+    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!4v1797091016407!6m8!1m7!1sCAoSF0NJSE0wb2dLRUlDQWdJQ21qY1RqbWdF!2m2!1d34.88929077837623!2d135.807678273559!3f0!4f0!5f0.4000000000000002"
+  },
+  {
+    "id": "osaka-castle",
+    "destination": "osaka",
+    "name": "大阪城",
+    "nameJa": "大阪城",
+    "romaji": "Ōsaka-jō",
+    "lngLat": [
+      135.5262,
+      34.6873
+    ],
+    "camera": {
+      "zoom": 15.8,
+      "pitch": 60,
+      "bearing": -20
+    },
+    "note": "護城河與石垣環繞的天守閣。",
+    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!4v1797091289693!6m8!1m7!1sCAoSF0NJSE0wb2dLRUlDQWdJRHF4ZkxFendF!2m2!1d34.68658502433004!2d135.5257849290646!3f0!4f0!5f0.4000000000000002"
+  },
+  {
+    "id": "dotonbori",
+    "destination": "osaka",
+    "name": "道頓堀",
+    "nameJa": "道頓堀",
+    "romaji": "Dōtonbori",
+    "lngLat": [
+      135.5013,
+      34.6687
+    ],
+    "camera": {
+      "zoom": 16.6,
+      "pitch": 65,
+      "bearing": 80
+    },
+    "note": "跑跑人看板、河岸霓虹與章魚燒。",
+    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!4v1797091067021!6m8!1m7!1sCAoSFkNJSE0wb2dLRUlDQWdJREUwTVNBREE.!2m2!1d34.66899207115153!2d135.5013092007173!3f0!4f0!5f0.4000000000000002"
+  },
+  {
+    "id": "kuromon",
+    "destination": "osaka",
+    "name": "黑門市場",
+    "nameJa": "黒門市場",
+    "romaji": "Kuromon Ichiba",
+    "lngLat": [
+      135.5066,
+      34.6654
+    ],
+    "camera": {
+      "zoom": 16.8,
+      "pitch": 62,
+      "bearing": 0
+    },
+    "note": "大阪的廚房，海鮮現烤現吃。",
+    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!4v1797091083677!6m8!1m7!1sBL-iuZ0fdf1PoOmHsLtC-Q!2m2!1d34.66533701724924!2d135.5065877256931!3f0!4f0!5f0.4000000000000002"
+  },
+  {
+    "id": "umeda-sky",
+    "destination": "osaka",
+    "name": "梅田空中庭園",
+    "nameJa": "梅田スカイビル 空中庭園",
+    "romaji": "Umeda Sky Building",
+    "lngLat": [
+      135.4905,
+      34.7053
+    ],
+    "camera": {
+      "zoom": 16.4,
+      "pitch": 65,
+      "bearing": 30
+    },
+    "note": "兩棟大樓頂端相連的環形展望台。",
+    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!4v1797091102588!6m8!1m7!1sCAoSF0NJSE0wb2dLRUlDQWdJQ0VfNVdXNVFF!2m2!1d34.7053261018423!2d135.4896141178705!3f0!4f0!5f0.4000000000000002"
+  },
+  {
+    "id": "usj",
+    "destination": "osaka",
+    "name": "日本環球影城",
+    "nameJa": "ユニバーサル・スタジオ・ジャパン",
+    "romaji": "Universal Studios Japan",
+    "lngLat": [
+      135.4323,
+      34.6654
+    ],
+    "camera": {
+      "zoom": 15.6,
+      "pitch": 55,
+      "bearing": -10
+    },
+    "note": "瑪利歐世界與哈利波特園區。",
+    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!4v1797091117860!6m8!1m7!1sCAoSFkNJSE0wb2dLRUlDQWdJQ0pfX2ljUlE.!2m2!1d34.66718918930776!2d135.4348253504679!3f0!4f0!5f0.4000000000000002"
+  },
+  {
+    "id": "dazaifu",
+    "destination": "kyushu",
+    "name": "太宰府天滿宮",
+    "nameJa": "太宰府天満宮",
+    "romaji": "Dazaifu Tenmangū",
+    "lngLat": [
+      130.5348,
+      33.5215
+    ],
+    "camera": {
+      "zoom": 16.2,
+      "pitch": 60,
+      "bearing": 0
+    },
+    "note": "祭祀學問之神，參道上必吃梅枝餅。",
+    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!4v1797091138448!6m8!1m7!1sCAoSFkNJSE0wb2dLRUlDQWdJQzQxZVctVGc.!2m2!1d33.52148670600784!2d130.5348650241266!3f0!4f0!5f0.4000000000000002"
+  },
+  {
+    "id": "yanagawa",
+    "destination": "kyushu",
+    "name": "柳川遊船",
+    "nameJa": "柳川 川下り",
+    "romaji": "Yanagawa",
+    "lngLat": [
+      130.406,
+      33.1636
+    ],
+    "camera": {
+      "zoom": 15.8,
+      "pitch": 58,
+      "bearing": 40
+    },
+    "note": "船夫撐篙穿過柳樹與低矮石橋。",
+    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091354279!5m2!1szh-TW!2stw!6m8!1m7!1sLTXpMxwPJsOQDffYfq-6Kg!2m2!1d33.16716751996479!2d130.4154748232425!3f255.45912!4f0!5f0.7820865974627469"
+  },
+  {
+    "id": "kinrinko",
+    "destination": "kyushu",
+    "name": "由布院金鱗湖",
+    "nameJa": "金鱗湖",
+    "romaji": "Kinrinko",
+    "lngLat": [
+      131.374,
+      33.2659
+    ],
+    "camera": {
+      "zoom": 16,
+      "pitch": 60,
+      "bearing": -40
+    },
+    "note": "冬天清晨湖面升起白霧。",
+    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!4v1797091305827!6m8!1m7!1sCAoSFkNJSE0wb2dLRUlDQWdJQzR1OWFvVEE.!2m2!1d33.26689561551969!2d131.3686291954039!3f0!4f0!5f0.4000000000000002"
+  },
+  {
+    "id": "umi-jigoku",
+    "destination": "kyushu",
+    "name": "別府海地獄",
+    "nameJa": "海地獄",
+    "romaji": "Umi Jigoku",
+    "lngLat": [
+      131.4729,
+      33.3164
+    ],
+    "camera": {
+      "zoom": 16,
+      "pitch": 60,
+      "bearing": 0
+    },
+    "note": "鈷藍色的滾燙溫泉池。",
+    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!4v1797091188382!6m8!1m7!1sCAoSF0NJSE0wb2dLRUlDQWdJQzR3Y18xX1FF!2m2!1d33.31639871360301!2d131.4699466184993!3f0!4f0!5f0.4000000000000002"
+  },
+  {
+    "id": "kokonoe",
+    "destination": "kyushu",
+    "name": "九重夢大吊橋",
+    "nameJa": "九重“夢”大吊橋",
+    "romaji": "Kokonoe Yume Ōtsurihashi",
+    "lngLat": [
+      131.2363,
+      33.1608
+    ],
+    "camera": {
+      "zoom": 15.4,
+      "pitch": 62,
+      "bearing": 90
+    },
+    "note": "日本最高的步行吊橋，離谷底 173 公尺。",
+    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091274232!5m2!1szh-TW!2stw!6m8!1m7!1sCAoSF0NJSE0wb2dLRUlDQWdJRHF0WWJsd1FF!2m2!1d33.1727765336078!2d131.2255585636587!3f137.85162!4f0!5f0.7820865974627469"
+  }
+]

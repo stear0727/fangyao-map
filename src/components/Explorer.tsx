@@ -1,0 +1,295 @@
+"use client";
+
+import dynamic from "next/dynamic";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  destinations,
+  getDestination,
+  getRoute,
+  spots as allSpots,
+  spotsOf,
+  tours,
+  type LngLat,
+} from "@/lib/data";
+import type { GridRefs, Pin, RouteLine, ViewIntent } from "./GlobeMap";
+import HomePanel from "./HomePanel";
+import DestinationPanel from "./DestinationPanel";
+import RoutePanel from "./RoutePanel";
+import IndexTabs from "./IndexTabs";
+import StreetViewDialog, { type StreetViewTarget } from "./StreetViewDialog";
+
+const GlobeMap = dynamic(() => import("./GlobeMap"), {
+  ssr: false,
+  loading: () => (
+    <div className="absolute inset-0 grid place-items-center bg-land text-ink-mute">地圖展開中…</div>
+  ),
+});
+
+const EMPTY_LINES: RouteLine[] = [];
+
+export default function Explorer() {
+  const [destSlug, setDestSlug] = useState<string | null>(null);
+  const [spotId, setSpotId] = useState<string | null>(null);
+  /** 正在看每日路線的行程 */
+  const [tourId, setTourId] = useState<string | null>(null);
+  /** 路線模式的焦點：某一天，或某一站（以全程站序表示） */
+  const [focusDay, setFocusDay] = useState<number | null>(null);
+  const [focusSeq, setFocusSeq] = useState<number | null>(null);
+  const [streetView, setStreetView] = useState<StreetViewTarget | null>(null);
+  const [grid, setGrid] = useState<GridRefs>({});
+  const [unsupported, setUnsupported] = useState(false);
+  const [mapSmall, setMapSmall] = useState(false);
+  const panelRef = useRef<HTMLElement>(null);
+
+  const dest = getDestination(destSlug);
+  const destSpots = useMemo(() => (dest ? spotsOf(dest.slug) : []), [dest]);
+  const spot = allSpots.find((s) => s.id === spotId && s.destination === destSlug) ?? null;
+  const tour = tours.find((t) => t.id === tourId) ?? null;
+  const route = useMemo(() => getRoute(tourId), [tourId]);
+  const routeStops = useMemo(() => route?.flatMap((d) => d.stops) ?? [], [route]);
+  const focusStop = routeStops.find((s) => s.seq === focusSeq) ?? null;
+
+  // 從網址還原（?d=kyoto&s=kiyomizu 或 ?d=kyoto&t=510965&day=2），方便分享
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    const d = getDestination(q.get("d"));
+    const t = q.get("t");
+    /* 網址是外部狀態，只在載入時讀一次（伺服器端預先產生的 HTML 不含網址參數） */
+    /* eslint-disable react-hooks/set-state-in-effect */
+    if (d) {
+      setDestSlug(d.slug);
+      const s = q.get("s");
+      if (s && allSpots.some((x) => x.id === s && x.destination === d.slug)) setSpotId(s);
+    }
+    if (t && getRoute(t)) {
+      setTourId(t);
+      const day = Number(q.get("day"));
+      if (day) setFocusDay(day);
+    }
+    /* eslint-enable react-hooks/set-state-in-effect */
+  }, []);
+
+  useEffect(() => {
+    const q = new URLSearchParams();
+    if (destSlug) q.set("d", destSlug);
+    if (spotId && !tourId) q.set("s", spotId);
+    if (tourId) q.set("t", tourId);
+    if (tourId && focusDay) q.set("day", String(focusDay));
+    const next = q.toString() ? `?${q}` : window.location.pathname;
+    window.history.replaceState(null, "", next);
+  }, [destSlug, spotId, tourId, focusDay]);
+
+  const scrollPanelTop = () => panelRef.current?.scrollTo({ top: 0, behavior: "smooth" });
+
+  const selectDest = useCallback((slug: string | null) => {
+    setDestSlug(slug);
+    setSpotId(null);
+    setTourId(null);
+    setFocusDay(null);
+    setFocusSeq(null);
+    setGrid({});
+    scrollPanelTop();
+  }, []);
+
+  const openTour = useCallback((id: string) => {
+    setTourId(id);
+    setFocusDay(null);
+    setFocusSeq(null);
+    setGrid({});
+    scrollPanelTop();
+  }, []);
+
+  const closeTour = useCallback(() => {
+    setTourId(null);
+    setFocusDay(null);
+    setFocusSeq(null);
+    setGrid({});
+  }, []);
+
+  const randomFly = useCallback(() => {
+    const pool = destinations.filter((d) => d.slug !== destSlug);
+    selectDest(pool[Math.floor(Math.random() * pool.length)].slug);
+  }, [destSlug, selectDest]);
+
+  const onUnsupported = useCallback(() => setUnsupported(true), []);
+
+  const onSelectPin = useCallback(
+    (id: string) => {
+      if (tourId) {
+        const seq = Number(id.split(":")[1]);
+        const s = routeStops.find((x) => x.seq === seq);
+        setFocusSeq(seq);
+        if (s) setFocusDay(s.day);
+        document.getElementById(`stop-${seq}`)?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      } else {
+        setSpotId(id);
+        document.getElementById(`spot-${id}`)?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    },
+    [tourId, routeStops],
+  );
+
+  // ---- 地圖要畫什麼 ----
+  const pins: Pin[] = useMemo(() => {
+    if (route) {
+      return route.flatMap((d) =>
+        d.stops.map((s) => ({
+          id: `stop:${s.seq}`,
+          lngLat: s.lngLat,
+          label: String(s.seq),
+          color: d.color,
+          onColor: d.onColor,
+          title: `第 ${d.day} 天，第 ${s.seq} 站：${s.name}`,
+        })),
+      );
+    }
+    return destSpots.map((s, i) => ({
+      id: s.id,
+      lngLat: s.lngLat,
+      label: String(i + 1),
+      color: dest?.color ?? "#e4007f",
+      onColor: dest?.onColor ?? "#ffffff",
+      title: `${i + 1}. ${s.name}`,
+    }));
+  }, [route, destSpots, dest]);
+
+  const lines: RouteLine[] = useMemo(() => {
+    if (!route) return EMPTY_LINES;
+    // 每天一段，並從前一天的最後一站接上，路線不中斷
+    let prev: LngLat | null = null;
+    return route.map((d) => {
+      const coords = [...(prev ? [prev] : []), ...d.stops.map((s) => s.lngLat)];
+      if (d.stops.length) prev = d.stops[d.stops.length - 1].lngLat;
+      return { color: d.color, coords };
+    });
+  }, [route]);
+
+  const view: ViewIntent = useMemo(() => {
+    if (route) {
+      if (focusStop)
+        return { kind: "point", key: `stop-${tourId}-${focusStop.seq}`, center: focusStop.lngLat, zoom: 15.6, pitch: 58, bearing: -15 };
+      const day = focusDay ? route.find((d) => d.day === focusDay) : null;
+      if (day && day.stops.length)
+        return { kind: "fit", key: `day-${tourId}-${day.day}`, points: day.stops.map((s) => s.lngLat), maxZoom: 13.5, pitch: 35, bearing: 0 };
+      return { kind: "fit", key: `tour-${tourId}`, points: routeStops.map((s) => s.lngLat), maxZoom: 10, pitch: 0, bearing: 0 };
+    }
+    if (spot) return { kind: "point", key: `spot-${spot.id}`, center: spot.lngLat, ...spot.camera };
+    if (dest)
+      return {
+        kind: "fit",
+        key: `dest-${dest.slug}`,
+        points: destSpots.map((s) => s.lngLat),
+        maxZoom: dest.camera.zoom,
+        pitch: dest.camera.pitch,
+        bearing: dest.camera.bearing,
+        orbit: true,
+      };
+    return { kind: "home", key: "home" };
+  }, [route, focusStop, focusDay, tourId, routeStops, spot, dest, destSpots]);
+
+  const activePinId = route ? (focusStop ? `stop:${focusStop.seq}` : null) : spotId;
+
+  // 路線模式的格線座標用站序對照
+  const stopGrid = useMemo(() => {
+    const r: Record<number, string | null> = {};
+    for (const s of routeStops) r[s.seq] = grid[`stop:${s.seq}`] ?? null;
+    return r;
+  }, [grid, routeStops]);
+
+  return (
+    <main className="flex h-dvh flex-col overflow-hidden lg:flex-row-reverse">
+      {!unsupported && (
+        <section
+          aria-label="互動地圖"
+          className={`relative shrink-0 transition-[height] duration-500 ease-out-expo lg:h-auto lg:flex-1 ${
+            mapSmall ? "h-[30dvh]" : "h-[52dvh]"
+          }`}
+        >
+          <GlobeMap
+            destinations={destinations}
+            activeDest={dest}
+            hideDestinations={!!route}
+            pins={pins}
+            activePinId={activePinId}
+            lines={lines}
+            view={view}
+            onSelectDest={selectDest}
+            onSelectPin={onSelectPin}
+            onGrid={setGrid}
+            onUnsupported={onUnsupported}
+          />
+          <IndexTabs active={destSlug} onSelect={selectDest} />
+        </section>
+      )}
+
+      <aside
+        ref={panelRef}
+        aria-label={tour ? "每日行程路線" : dest ? `${dest.name}的特色景點與行程` : "目的地"}
+        className="paper-scroll relative min-h-0 flex-1 overflow-y-auto bg-paper lg:w-[440px] lg:flex-none xl:w-[480px]"
+        style={{
+          borderTop: unsupported ? undefined : `6px solid ${dest?.color ?? "var(--color-ink)"}`,
+        }}
+      >
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-y-0 right-0 hidden w-2 lg:block"
+          style={{ background: dest?.color ?? "var(--color-ink)" }}
+        />
+        {!unsupported && (
+          <button
+            type="button"
+            onClick={() => setMapSmall((v) => !v)}
+            className="mx-auto mt-2 flex h-6 w-full items-center justify-center lg:hidden"
+            aria-label={mapSmall ? "放大地圖" : "縮小地圖，多看一點內容"}
+          >
+            <span className="h-1.5 w-12 rounded-full bg-rule" />
+          </button>
+        )}
+
+        {unsupported && (
+          <p className="m-5 rounded-lg border-2 border-ink bg-yolk px-4 py-3 text-[15px]">
+            這個瀏覽器沒辦法顯示 3D 地圖，下面直接列出景點與行程。
+          </p>
+        )}
+
+        {tour && route ? (
+          <RoutePanel
+            key={tour.id}
+            tour={tour}
+            route={route}
+            backLabel={dest ? `回到${dest.name}` : "回到地球"}
+            focusDay={focusDay}
+            focusSeq={focusSeq}
+            grid={stopGrid}
+            onBack={closeTour}
+            onFocusDay={(d) => {
+              setFocusDay(d);
+              setFocusSeq(null);
+            }}
+            onFocusStop={(seq, day) => {
+              setFocusSeq(seq);
+              setFocusDay(day);
+            }}
+            onStreetView={setStreetView}
+          />
+        ) : dest ? (
+          <DestinationPanel
+            key={dest.slug}
+            dest={dest}
+            spots={destSpots}
+            activeSpotId={spotId}
+            grid={grid}
+            onBack={() => selectDest(null)}
+            onSelectSpot={setSpotId}
+            onStreetView={setStreetView}
+            onOpenRoute={openTour}
+          />
+        ) : (
+          <HomePanel onSelect={selectDest} onRandom={randomFly} />
+        )}
+      </aside>
+
+      <StreetViewDialog target={streetView} onClose={() => setStreetView(null)} />
+    </main>
+  );
+}

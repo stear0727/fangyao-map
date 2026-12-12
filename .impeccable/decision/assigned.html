@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;width:390px;height:844px;font-family:"Noto Sans TC",sans-serif;background:#eef1ec;overflow:hidden;position:relative}
+.map{position:absolute;inset:0 0 300px 0;background:#e9ede4;
+background-image:linear-gradient(#cfd6c8 1px,transparent 1px),linear-gradient(90deg,#cfd6c8 1px,transparent 1px);background-size:64px 64px}
+.water{position:absolute;left:-40px;top:300px;width:520px;height:160px;background:#8fd3e8;transform:rotate(-12deg)}
+.park{position:absolute;left:210px;top:110px;width:110px;height:80px;background:#bfe3b4;border-radius:30px}
+.road{position:absolute;background:#fff;height:10px;width:420px;left:-10px;top:200px;transform:rotate(18deg)}
+.pin{position:absolute;width:34px;height:34px;border-radius:50%;background:#e4007f;color:#fff;font-weight:900;display:grid;place-items:center;font-size:18px;border:3px solid #fff}
+.pin.on{width:46px;height:46px;background:#1a1a1a;outline:4px solid #e4007f}
+.ticks{position:absolute;top:0;left:0;right:0;height:22px;background:#1a1a1a;color:#ffe100;font:700 12px/22px sans-serif;letter-spacing:52px;padding-left:28px}
+.tabs{position:absolute;right:0;top:80px;display:flex;flex-direction:column;gap:6px}
+.tabs b{display:block;writing-mode:vertical-rl;padding:12px 8px;color:#fff;font-size:18px;border-radius:8px 0 0 8px}
+.sheet{position:absolute;left:0;right:0;bottom:0;height:300px;background:#fff;border-top:6px solid #e4007f;padding:18px 20px}
+h1{margin:0;font-size:40px;line-height:1;font-weight:900}
+.sub{font-size:14px;color:#555;margin-top:4px}
+.row{display:flex;gap:10px;align-items:center;margin-top:16px;font-size:18px}
+.n{width:28px;height:28px;border-radius:50%;background:#e4007f;color:#fff;display:grid;place-items:center;font-weight:900}
+.ref{margin-left:auto;font:700 13px sans-serif;background:#ffe100;padding:2px 6px}
+.cta{position:absolute;left:20px;right:20px;bottom:18px;height:56px;background:#1a1a1a;color:#fff;font-size:20px;font-weight:700;display:grid;place-items:center;border-radius:8px}
+</style></head><body>
+<div class="map"><div class="water"></div><div class="park"></div><div class="road"></div>
+<div class="pin" style="left:60px;top:120px">1</div><div class="pin on" style="left:150px;top:220px">2</div><div class="pin" style="left:260px;top:380px">3</div>
+<div class="ticks">ABCDE</div>
+<div class="tabs"><b style="background:#e4007f">京都</b><b style="background:#f39800">大阪</b><b style="background:#009e60">九州</b></div></div>
+<div class="sheet"><h1>京都</h1><div class="sub">京都 KYŌTO · 當地 15:42</div>
+<div class="row"><span class="n">1</span>清水寺<span class="ref">C-2</span></div>
+<div class="row"><span class="n">2</span>伏見稻荷大社<span class="ref">D-4</span></div>
+<div class="cta">看 5 款京都行程</div></div>
+</body></html>

@@ -1,0 +1,9 @@
+# Netlify：以純靜態網站部署（Next.js static export → out/）
+[build]
+  command = "npm run build:static"
+  publish = "out"
+
+[build.environment]
+  NODE_VERSION = "24"
+  # 已是純靜態輸出，不需要 Netlify 的 Next.js 伺服器外掛
+  NETLIFY_NEXT_PLUGIN_SKIP = "true"

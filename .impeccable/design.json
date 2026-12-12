@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T00:00:00+08:00",
+  "title": "Design System: 方耀旅行社",
+  "extensions": {
+    "colorMeta": {
+      "magenta": { "role": "primary", "displayName": "螢光洋紅 Process Magenta", "canonical": "#e4007f", "tonalRamp": ["#3d0021", "#6b003b", "#9a0056", "#e4007f", "#f04d9f", "#f78ac0", "#fbc2de", "#fde8f2"] },
+      "magenta-deep": { "role": "primary", "displayName": "深洋紅", "canonical": "#b8006a", "tonalRamp": ["#33001c", "#5c0034", "#85004c", "#b8006a", "#d9418e", "#ea84b5", "#f5c0da", "#fbe7f1"] },
+      "ink": { "role": "primary", "displayName": "墨黑 Ink", "canonical": "#1a1a1a", "tonalRamp": ["#1a1a1a", "#2b2b2b", "#3d3d3d", "#5a5a5a", "#7a7a7a", "#a3a3a3", "#cccccc", "#efefef"] },
+      "ink-soft": { "role": "neutral", "displayName": "淡墨 Ink Soft", "canonical": "#3d3d3d", "tonalRamp": ["#1a1a1a", "#2b2b2b", "#3d3d3d", "#5a5a5a", "#7a7a7a", "#a3a3a3", "#cccccc", "#efefef"] },
+      "ink-mute": { "role": "neutral", "displayName": "灰墨 Ink Mute", "canonical": "#5a5f58", "tonalRamp": ["#232521", "#363934", "#484c46", "#5a5f58", "#7c8179", "#a2a79f", "#c9cdc5", "#ecefea"] },
+      "yolk": { "role": "secondary", "displayName": "黃 Yolk", "canonical": "#ffe100", "tonalRamp": ["#3d3500", "#6b5d00", "#a38e00", "#d6bb00", "#ffe100", "#ffeb4d", "#fff399", "#fffbe0"] },
+      "aqua": { "role": "secondary", "displayName": "水色 Aqua", "canonical": "#8fd3e8", "tonalRamp": ["#0f3540", "#1b5869", "#2d7f96", "#55aec8", "#8fd3e8", "#b3e1ef", "#d4eef6", "#eef8fb"] },
+      "kyoto": { "role": "tertiary", "displayName": "京都洋紅", "canonical": "#e4007f", "tonalRamp": ["#3d0021", "#6b003b", "#9a0056", "#e4007f", "#f04d9f", "#f78ac0", "#fbc2de", "#fde8f2"] },
+      "osaka": { "role": "tertiary", "displayName": "大阪橙", "canonical": "#f39800", "tonalRamp": ["#3d2600", "#6b4200", "#a36500", "#f39800", "#f7b240", "#facb80", "#fde3bf", "#fef4e5"] },
+      "kyushu": { "role": "tertiary", "displayName": "九州綠", "canonical": "#00895a", "tonalRamp": ["#00261a", "#00452f", "#006644", "#00895a", "#3daa80", "#7fc8a9", "#bfe4d4", "#e6f5ee"] },
+      "paper": { "role": "neutral", "displayName": "白紙 Paper", "canonical": "#ffffff", "tonalRamp": ["#262626", "#4d4d4d", "#808080", "#b3b3b3", "#d9d9d9", "#f0f0f0", "#fafafa", "#ffffff"] },
+      "land": { "role": "neutral", "displayName": "地圖紙 Land", "canonical": "#eef1ec", "tonalRamp": ["#22261f", "#3a4036", "#575f52", "#7b8475", "#a3ab9d", "#cfd6c8", "#e2e7de", "#eef1ec"] },
+      "rule": { "role": "neutral", "displayName": "格線灰 Rule", "canonical": "#cfd6c8", "tonalRamp": ["#22261f", "#3a4036", "#575f52", "#7b8475", "#a3ab9d", "#cfd6c8", "#e2e7de", "#eef1ec"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display（粉圓）", "purpose": "首頁標語與目的地名，手機 32–48px、桌機 60–72px。" },
+      "headline": { "displayName": "Headline（粉圓）", "purpose": "面板分節標題與首頁目的地列名，下接 2px 墨線。" },
+      "title": { "displayName": "Title", "purpose": "景點名、行程標題、按鈕字。" },
+      "body": { "displayName": "Body", "purpose": "說明與景點筆記，面板內 15–16px。" },
+      "label": { "displayName": "Label", "purpose": "日文／羅馬拼音、註解、頁尾資訊。" },
+      "figure": { "displayName": "Figure（窄體數字）", "purpose": "座標、景點編號、價格、當地時間，一律 tabular。" }
+    },
+    "mapInks": {
+      "source": "src/config/map.ts MAP_INKS",
+      "land": "#eef1ec", "water": "#8fd3e8", "park": "#c6e6b8", "wood": "#cfe8c2", "building3d": "#f7f8f5",
+      "road": "#ffffff", "roadCasing": "#cfd6c8", "rail": "#9aa39a", "label": "#1a1a1a", "labelMute": "#5a5f58", "boundary": "#8a8f87",
+      "routeLine": "#1a1a1a, width 3, dasharray [1.2, 1.6], round cap"
+    },
+    "shadows": [
+      { "name": "map-marker", "value": "0 2px 4px rgb(0 0 0 / 0.25)", "purpose": "只給壓在地圖上的物件：景點圓圈、目的地標籤、索引標籤。" },
+      { "name": "index-ring", "value": "0 0 0 3px <destination color>", "purpose": "經過選中景點的行程卡色環。" }
+    ],
+    "motion": [
+      { "name": "ease-out-expo", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "標記放大、索引標籤伸出、地圖高度切換、首頁色條加寬。" },
+      { "name": "marker-scale", "value": "transform 0.35s ease-out-expo", "purpose": "景點圓圈選中放大。" },
+      { "name": "map-resize", "value": "height 0.5s ease-out-expo", "purpose": "手機地圖 56dvh ↔ 30dvh。" },
+      { "name": "press", "value": "scale(0.98) 0.2s", "purpose": "主按鈕與黃按鈕按下。" },
+      { "name": "reduced-motion", "value": "transition/animation 0.01ms", "purpose": "prefers-reduced-motion 時關閉所有過場。" }
+    ],
+    "breakpoints": [
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "墨黑主按鈕，一頁一個主要動作（查看行程、看 N 款行程）。",
+      "html": "<button class=\"ds-btn-primary\">查看行程<svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M15 3h6v6\"/><path d=\"M10 14 21 3\"/><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/></svg></button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 6px; height: 48px; padding: 0 16px; border: none; border-radius: 8px; background: #1a1a1a; color: #fff; font: 700 16px/1 'Noto Sans TC', sans-serif; cursor: pointer; transition: background-color .2s, transform .2s; } .ds-btn-primary:hover { background: #3d3d3d; } .ds-btn-primary:focus-visible { outline: 3px solid #e4007f; outline-offset: 2px; } .ds-btn-primary:active { transform: scale(0.98); }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "白紙墨框按鈕，次要動作（先到現場看看）。",
+      "html": "<button class=\"ds-btn-secondary\">先到現場看看（街景）</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 16px; border: 2px solid #1a1a1a; border-radius: 8px; background: #fff; color: #1a1a1a; font: 700 16px/1 'Noto Sans TC', sans-serif; cursor: pointer; } .ds-btn-secondary:hover { background: #eef1ec; } .ds-btn-secondary:focus-visible { outline: 3px solid #e4007f; outline-offset: 2px; } .ds-btn-secondary:active { transform: scale(0.98); }"
+    },
+    {
+      "name": "Yolk Button",
+      "kind": "button",
+      "refersTo": "button-yolk",
+      "description": "黃底墨框，只給玩法動作（隨機飛一個）。",
+      "html": "<button class=\"ds-btn-yolk\">不知道去哪？隨機飛一個</button>",
+      "css": ".ds-btn-yolk { display: flex; align-items: center; justify-content: center; height: 56px; padding: 0 20px; border: 2px solid #1a1a1a; border-radius: 8px; background: #ffe100; color: #1a1a1a; font: 700 17px/1 'Noto Sans TC', sans-serif; cursor: pointer; transition: transform .2s; } .ds-btn-yolk:hover { background: #fff399; } .ds-btn-yolk:focus-visible { outline: 3px solid #e4007f; outline-offset: 2px; } .ds-btn-yolk:active { transform: scale(0.98); }"
+    },
+    {
+      "name": "Spot Number",
+      "kind": "custom",
+      "refersTo": "spot-number",
+      "description": "實心編號圓圈，選中時墨黑底加索引色外環。",
+      "html": "<span class=\"ds-spot\">1</span><span class=\"ds-spot ds-spot--on\">2</span>",
+      "css": ".ds-spot { display: inline-grid; place-items: center; width: 36px; height: 36px; margin: 6px; border-radius: 999px; background: #e4007f; color: #fff; font: 700 18px/1 'Barlow Condensed', sans-serif; font-variant-numeric: tabular-nums; } .ds-spot--on { background: #1a1a1a; outline: 3px solid #e4007f; }"
+    },
+    {
+      "name": "Grid Reference Chip",
+      "kind": "chip",
+      "refersTo": "grid-ref-chip",
+      "description": "黃底座標貼，對照地圖格線尺。",
+      "html": "<span class=\"ds-ref\">D-2</span><span class=\"ds-ref ds-ref--off\">畫面外</span>",
+      "css": ".ds-ref { display: inline-block; margin: 4px; padding: 2px 6px; border-radius: 4px; background: #ffe100; color: #1a1a1a; font: 700 14px/1.4 'Barlow Condensed', 'Noto Sans TC', sans-serif; font-variant-numeric: tabular-nums; } .ds-ref--off { background: #eef1ec; color: #5a5f58; }"
+    },
+    {
+      "name": "Index Tab",
+      "kind": "nav",
+      "refersTo": "index-tab",
+      "description": "書口直排索引標籤，選中時墨框並往外伸。",
+      "html": "<nav class=\"ds-tabs\"><button class=\"ds-tab ds-tab--on\" style=\"background:#e4007f;color:#fff\">京都</button><button class=\"ds-tab\" style=\"background:#f39800;color:#1a1a1a\">大阪</button><button class=\"ds-tab\" style=\"background:#00895a;color:#fff\">九州</button></nav>",
+      "css": ".ds-tabs { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; } .ds-tab { writing-mode: vertical-rl; padding: 12px 9px; border: 2px solid #fff; border-right: none; border-radius: 8px 0 0 8px; font: 400 17px/1 'Huninn', 'Noto Sans TC', sans-serif; box-shadow: 0 2px 4px rgb(0 0 0 / .25); cursor: pointer; transition: padding .3s cubic-bezier(.16,1,.3,1), transform .3s cubic-bezier(.16,1,.3,1); } .ds-tab:hover { transform: translateX(-4px); } .ds-tab:focus-visible { outline: 3px solid #e4007f; outline-offset: 2px; } .ds-tab--on { border-color: #1a1a1a; padding-inline: 16px; }"
+    },
+    {
+      "name": "Tour Card",
+      "kind": "card",
+      "refersTo": "tour-card",
+      "description": "白紙墨框行程卡：天數／出發地徽章、分站標題、窄體價格、主按鈕。",
+      "html": "<article class=\"ds-card\"><div class=\"ds-card__tags\"><span class=\"ds-badge\">5 天</span><span class=\"ds-badge ds-badge--line\">高雄出發</span></div><h3 class=\"ds-card__title\">京都・大阪・奈良</h3><div class=\"ds-card__foot\"><div><p class=\"ds-card__price\">$32,900<span>起</span></p><p class=\"ds-card__note\">參考價，以原商品頁為準</p></div><a class=\"ds-card__cta\" href=\"#\">查看行程</a></div></article>",
+      "css": ".ds-card { max-width: 400px; padding: 16px; border: 2px solid #1a1a1a; border-radius: 8px; background: #fff; color: #1a1a1a; font-family: 'Noto Sans TC', sans-serif; } .ds-card__tags { display: flex; gap: 6px; } .ds-badge { padding: 2px 8px; border-radius: 4px; background: #1a1a1a; color: #fff; font-size: 13px; font-weight: 700; } .ds-badge--line { background: #fff; color: #1a1a1a; border: 1px solid #1a1a1a; } .ds-card__title { margin: 10px 0 0; font-size: 17px; font-weight: 700; line-height: 1.375; } .ds-card__foot { margin-top: 12px; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; } .ds-card__price { margin: 0; font: 700 26px/1 'Barlow Condensed', sans-serif; font-variant-numeric: tabular-nums; } .ds-card__price span { margin-left: 4px; font: 700 14px 'Noto Sans TC', sans-serif; } .ds-card__note { margin: 4px 0 0; font-size: 12px; color: #5a5f58; } .ds-card__cta { display: inline-flex; align-items: center; height: 48px; padding: 0 16px; border-radius: 8px; background: #1a1a1a; color: #fff; font-weight: 700; text-decoration: none; } .ds-card__cta:hover { background: #3d3d3d; } .ds-card__cta:focus-visible { outline: 3px solid #e4007f; outline-offset: 2px; }"
+    },
+    {
+      "name": "Grid Ruler",
+      "kind": "custom",
+      "refersTo": "grid-ruler",
+      "description": "地圖上緣黑色格線尺，黃色窄體欄字母。",
+      "html": "<div class=\"ds-ruler\"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span></div>",
+      "css": ".ds-ruler { display: flex; height: 24px; background: #1a1a1a; color: #ffe100; font: 700 13px/1 'Barlow Condensed', sans-serif; } .ds-ruler span { flex: 1; display: grid; place-items: center; border-right: 1px solid rgb(255 255 255 / .15); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Fold-out Guidebook Map（旅遊書摺頁地圖）",
+    "overview": "整個網站是一張日本旅遊書附的摺頁地圖，攤開在手上。地圖是主角、佔滿畫面；景點是印上去的實心編號圓圈，用黑色格線尺上的 A–F／1–n 座標找位置，用右緣書口的直排索引標籤翻到目的地。文字面板不是浮在地圖上的卡片，而是同一張紙的另一欄：白紙、粗色上緣、2px 墨黑分隔線。\n\n色彩是特別色印刷的邏輯：少數幾支飽和油墨（螢光洋紅、黃、水色）直接印在灰綠地圖紙上，不混色、不漸層。每個目的地有自己的索引色，選中後面板上緣、桌機右緣色條、景點圓圈與索引標籤都換成那支墨。\n\n明確拒絕：照片大主視覺 + 搜尋框 + 一排等大卡片的旅行社首頁樣板；浮起的陰影卡片；玻璃霧面。",
+    "keyCharacteristics": [
+      "地圖全幅，面板是同一張紙（手機在下、桌機在左 440–480px）。",
+      "實心編號圓圈 + 黃底座標貼，對照黑色格線尺。",
+      "粗圓黑體標題、窄體數字、2px 墨線。",
+      "目的地索引色貫穿整個畫面狀態。"
+    ],
+    "rules": [
+      { "name": "The Index Ink Rule", "body": "選中目的地後，那支索引色同時出現在面板 6px 上緣、桌機面板右緣 8px 色條、景點圓圈與經過景點的行程卡外框；未選時這些位置一律是墨黑。", "section": "colors" },
+      { "name": "The Spot-Ink Rule", "body": "飽和油墨只用在可點的地圖物件、索引與座標上；內文、段落、卡片底永遠是墨黑配白紙。", "section": "colors" },
+      { "name": "The Three Voices Rule", "body": "圓體說地名、黑體說內容、窄體說數字；數字一律用 Figure，不用圓體。", "section": "typography" },
+      { "name": "The Printed-Flat Rule", "body": "面板內的東西都印在同一張紙上，不准有浮起陰影；陰影只屬於地圖上的標記。", "section": "elevation" }
+    ],
+    "dos": [
+      "Do 讓地圖佔最大面積，面板當作同一張紙的一欄，以 6px 索引色上緣接合。",
+      "Do 用 2px 墨黑 (#1a1a1a) 畫結構線與卡片框，1px 格線灰 (#cfd6c8) 只給列表細分。",
+      "Do 每個新目的地同時提供 `color` 與通過對比的 `onColor`。",
+      "Do 數字（座標、編號、價格、時間）一律用 Barlow Condensed tabular。",
+      "Do 資料缺漏時明確標「待提供」或「價格示意」，不編造。"
+    ],
+    "donts": [
+      "Don't 做照片大主視覺 + 搜尋框 + 一排等大卡片的首頁。",
+      "Don't 在面板內使用浮起陰影卡片或玻璃霧面；陰影只給地圖標記。",
+      "Don't 把洋紅、黃、橙、綠用在大面積底色或內文上；它們是油墨，只印在標記、索引與座標。",
+      "Don't 用圓體排數字或內文段落。"
+    ]
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "title": "Pick a look for 方耀旅行社",
+  "question": "幫網站選一種樣子：保留抽到的方向、換成另一個，或再抽一次。",
+  "options": [
+    {
+      "id": "assigned",
+      "kind": "assigned",
+      "label": "旅遊書摺頁地圖",
+      "kicker": "THE ROLL",
+      "lineage": "日本旅遊書（Mapple、るるぶ）附的摺頁地圖",
+      "thesis": "像日本旅遊書裡那張摺頁地圖：景點編號圓圈、格線座標、彩色索引標籤。",
+      "palette": ["#e4007f", "#ffe100", "#8fd3e8", "#1a1a1a", "#eef1ec"],
+      "materials": ["特別色印刷油墨", "摺頁地圖紙", "書口索引標籤"],
+      "viewport": "整頁是一張地圖；外框印格線座標，右緣是京都／大阪／九州索引標籤，下方面板印在同一張紙上。",
+      "risk": "資訊多時容易變得像旅遊書一樣擠，要控制每次只出一層資訊。",
+      "raised": [
+        {"from": "challenger-detector", "raise": "選一個目的地時，其他目的地與行程退成淡色，一次只看一個地方。"},
+        {"from": "challenger-algorave", "raise": "飛行前先在地圖上畫出航線虛線，讓人知道鏡頭要去哪。"},
+        {"from": "challenger-chromatophore", "raise": "選中狀態直接畫在地圖上：景點圓圈放大反黑，不靠旁邊的標籤。"},
+        {"from": "challenger-command", "raise": "地名疊兩層：中文大字，下方小字日文原名與羅馬拼音。"},
+        {"from": "challenger-mezzotint", "raise": "地圖紙是整頁的底，面板也印在同一張紙上，不浮白卡片。"},
+        {"from": "challenger-cityscape", "raise": "目的地標題旁顯示當地現在時間。"}
+      ],
+      "html": ".impeccable/decision/assigned.html",
+      "htmlFrame": "390x844"
+    },
+    {
+      "id": "model-pick",
+      "kind": "pick",
+      "label": "車站紀念章",
+      "kicker": "IMPECCABLE’S PICK",
+      "lineage": "日本車站紀念章與集章冊",
+      "thesis": "飛到每個地方就蓋一個紀念章，集章冊就是你的行程清單。",
+      "palette": ["#d9381e", "#1f3a5f", "#f2f2ee", "#1a1a1a"],
+      "materials": ["朱紅印泥", "集章冊紙頁"],
+      "viewport": "深藍地球上方蓋下目的地紀念章，下方是集章冊。",
+      "risk": "紅章配日本是很常見的聯想，也是多數做法會落到的方向。",
+      "html": ".impeccable/decision/pick.html",
+      "htmlFrame": "390x844"
+    },
+    {"id": "challenger-detector", "kind": "challenger", "catalogId": "scientific-notation-particle-detector-event-display", "label": "粒子偵測器", "verdict": "declined", "thesis": "黑底上的軌跡圖。", "palette": ["#0b0d12", "#5b7aa0", "#ffd23f", "#e63946"], "materials": ["向量軌跡"], "viewport": "同心圓剖面。", "risk": "與旅遊無關。", "case": "旅客認不出、也看不懂。", "kept": "一次只聚焦一個對象，其餘退暗。"},
+    {"id": "challenger-algorave", "kind": "challenger", "catalogId": "medium-native-algorave-source-floor", "label": "現場寫程式派對", "verdict": "declined", "thesis": "投影程式碼的舞池。", "palette": ["#000000", "#39ff14", "#ff2bd6", "#ffb000"], "materials": ["終端機字型"], "viewport": "一整塊程式碼緩衝區。", "risk": "對長輩完全陌生。", "case": "兩個軸都輸。", "kept": "下一步的變化在發生前先預告。"},
+    {"id": "challenger-mezzotint", "kind": "challenger", "catalogId": "ink-pigment-printmaking-mezzotint-velvet-night", "label": "美柔汀版畫", "verdict": "declined", "thesis": "從全黑中刮出光。", "palette": ["#0a0908", "#d9d4c7", "#6b4f3a"], "materials": ["銅版"], "viewport": "暗色版面。", "risk": "太暗，看不清行程。", "case": "兩個軸都輸。", "kept": "一種材質包覆整個頁面。"},
+    {"id": "challenger-command", "kind": "challenger", "catalogId": "pop-culture-shelf-anime-command-center", "label": "動畫指揮中心", "verdict": "declined", "thesis": "黑底橘綠警示牆。", "palette": ["#000000", "#ff7a00", "#9cff00", "#ff2020"], "materials": ["七段顯示器"], "viewport": "警示框與倒數。", "risk": "像警報，不像旅行。", "case": "兩個軸都輸。", "kept": "雙語標籤疊排。"},
+    {"id": "challenger-cityscape", "kind": "challenger", "catalogId": "light-shadow-caustics-rain-night-cityscape", "label": "雨夜城市", "verdict": "declined", "thesis": "藍調時刻到雨夜的城市。", "palette": ["#14213d", "#000000", "#ffb347", "#c0c8d0"], "materials": ["濕街倒影"], "viewport": "夜景天際線。", "risk": "暗底對長輩不易閱讀，九州溫泉鄉也不適合夜城市。", "case": "有氛圍但犧牲清楚度，兩軸都略輸。", "kept": "地方自己的時刻。"},
+    {"id": "challenger-chromatophore", "kind": "challenger", "catalogId": "reefs-bioluminescent-nocturnal-chromatophore-skin-language", "label": "頭足類皮膚", "verdict": "declined", "thesis": "會變色的皮膚。", "palette": ["#efe3d3", "#8a3b24", "#2bb3a3"], "materials": ["色素細胞"], "viewport": "活的紋理。", "risk": "與旅遊無關。", "case": "兩個軸都輸。", "kept": "狀態直接畫在表面上。"}
+  ],
+  "reroll": {"registers": ["safer", "bolder"]},
+  "buildPath": {"value": "code"},
+  "canon": true,
+  "canonCard": {
+    "kind": "canon",
+    "label": "一般旅遊網站",
+    "thesis": "大照片主視覺、搜尋框、一排行程卡片，做到精緻。",
+    "palette": ["#ffffff", "#111827", "#2563eb"],
+    "materials": ["乾淨格線", "風景照片"],
+    "viewport": "照片主視覺加搜尋，下面是行程卡片。",
+    "risk": "和其他旅行社網站看起來差不多。",
+    "html": ".impeccable/decision/canon.html",
+    "htmlFrame": "390x844"
+  },
+  "steer": true
+}

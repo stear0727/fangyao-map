@@ -1,0 +1,197 @@
+@import "tailwindcss";
+
+@theme {
+  /* 特別色油墨 */
+  --color-magenta: #e4007f;
+  --color-magenta-deep: #b8006a;
+  --color-yolk: #ffe100;
+  --color-aqua: #8fd3e8;
+  --color-ink: #1a1a1a;
+  --color-ink-soft: #3d3d3d;
+  --color-ink-mute: #5a5f58;
+  --color-paper: #ffffff;
+  --color-land: #eef1ec;
+  --color-rule: #cfd6c8;
+  --color-kyoto: #e4007f;
+  --color-osaka: #f39800;
+  --color-kyushu: #00895a;
+
+  --font-display: var(--font-huninn), var(--font-noto-tc), sans-serif;
+  --font-sans: var(--font-noto-tc), "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --font-figure: var(--font-barlow), var(--font-noto-tc), sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  background: var(--color-land);
+  color: var(--color-ink);
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+::selection {
+  background: var(--color-yolk);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-magenta);
+  outline-offset: 2px;
+}
+
+a {
+  text-underline-offset: 0.2em;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 面板捲軸 */
+.paper-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-rule) transparent;
+}
+
+/* ---- MapLibre 覆寫 ---- */
+.maplibregl-map {
+  font-family: var(--font-sans);
+}
+.maplibregl-ctrl-attrib {
+  font-size: 11px;
+  background: rgb(255 255 255 / 0.85) !important;
+}
+.maplibregl-ctrl-attrib a {
+  color: var(--color-ink-soft);
+}
+.maplibregl-ctrl-group {
+  border-radius: 6px !important;
+  box-shadow: none !important;
+  border: 2px solid var(--color-ink);
+}
+
+/* 景點編號章 */
+.spot-pin {
+  --size: 34px;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 999px;
+  position: relative;
+  background: var(--pin, var(--color-magenta));
+  color: var(--pin-ink, #fff);
+  border: 3px solid #fff;
+  font: 700 17px/1 var(--font-figure);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgb(0 0 0 / 0.25);
+  transition:
+    transform 0.35s var(--ease-out-expo),
+    background-color 0.2s,
+    opacity 0.3s;
+}
+@media (max-width: 1023px) {
+  .spot-pin {
+    --size: 28px;
+    font-size: 14px;
+    border-width: 2px;
+  }
+  .spot-pin[data-active="true"] {
+    --size: 38px;
+    font-size: 18px;
+  }
+}
+.spot-pin:hover .spot-pin__num {
+  text-decoration: underline;
+}
+.spot-pin__num {
+  position: relative;
+  z-index: 1;
+}
+.spot-pin__leader,
+.spot-pin__anchor {
+  display: none;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  pointer-events: none;
+}
+.spot-pin[data-offset="true"] .spot-pin__leader {
+  display: block;
+  width: var(--len);
+  height: 2px;
+  margin-top: -1px;
+  background: var(--color-ink);
+  transform-origin: 0 50%;
+  transform: rotate(var(--angle));
+  z-index: -1;
+}
+.spot-pin[data-offset="true"] .spot-pin__anchor {
+  display: block;
+  width: 9px;
+  height: 9px;
+  margin: -4.5px 0 0 -4.5px;
+  border-radius: 999px;
+  background: var(--color-ink);
+  border: 2px solid #fff;
+  transform: translate(var(--lx), var(--ly));
+}
+.spot-pin[data-active="true"] {
+  --size: 46px;
+  color: #fff;
+  background: var(--color-ink);
+  outline: 4px solid var(--pin, var(--color-magenta));
+  font-size: 21px;
+  z-index: 2;
+}
+
+/* 目的地標籤（地球上） */
+.dest-pin {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  transition: opacity 0.35s;
+}
+.dest-pin__label {
+  background: var(--pin);
+  color: var(--pin-ink, #fff);
+  font: 400 18px/1 var(--font-display);
+  padding: 7px 12px 6px;
+  border-radius: 6px;
+  border: 2px solid #fff;
+  box-shadow: 0 2px 4px rgb(0 0 0 / 0.25);
+  white-space: nowrap;
+}
+.dest-pin__dot {
+  width: 12px;
+  height: 12px;
+  margin-top: 4px;
+  border-radius: 999px;
+  background: var(--color-ink);
+  border: 2px solid #fff;
+}
+.dest-pin[data-below="true"] {
+  flex-direction: column-reverse;
+}
+.dest-pin[data-below="true"] .dest-pin__dot {
+  margin: 0 0 4px;
+}
+.dest-pin[data-dim="true"] {
+  opacity: 0.35;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

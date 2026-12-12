@@ -1,0 +1,63 @@
+[
+  {
+    "slug": "kyoto",
+    "name": "京都",
+    "nameJa": "京都",
+    "romaji": "Kyōto",
+    "region": "overseas",
+    "country": "日本",
+    "color": "#e4007f",
+    "center": [
+      135.7681,
+      35.0035
+    ],
+    "camera": {
+      "zoom": 12.4,
+      "pitch": 55,
+      "bearing": -18
+    },
+    "blurb": "千年古都。清晨的伏見稻荷、黃昏的清水坂，秋天整座城被楓葉染紅。",
+    "onColor": "#ffffff"
+  },
+  {
+    "slug": "osaka",
+    "labelBelow": true,
+    "name": "大阪",
+    "nameJa": "大阪",
+    "romaji": "Ōsaka",
+    "region": "overseas",
+    "country": "日本",
+    "color": "#f39800",
+    "center": [
+      135.495,
+      34.685
+    ],
+    "camera": {
+      "zoom": 12.2,
+      "pitch": 55,
+      "bearing": 20
+    },
+    "blurb": "吃到撐的城市。白天逛大阪城與環球影城，晚上鑽進道頓堀的霓虹裡。",
+    "onColor": "#1a1a1a"
+  },
+  {
+    "slug": "kyushu",
+    "name": "九州",
+    "nameJa": "九州",
+    "romaji": "Kyūshū",
+    "region": "overseas",
+    "country": "日本",
+    "color": "#00895a",
+    "center": [
+      130.95,
+      33.27
+    ],
+    "camera": {
+      "zoom": 8.6,
+      "pitch": 40,
+      "bearing": 0
+    },
+    "blurb": "溫泉之島。由布院的晨霧、別府的地獄溫泉、柳川的小船，慢慢泡、慢慢玩。",
+    "onColor": "#ffffff"
+  }
+]

@@ -1,0 +1,497 @@
+{
+  "kix": {
+    "name": "關西國際機場",
+    "nameJa": "関西国際空港",
+    "lngLat": [
+      135.244,
+      34.432
+    ],
+    "kind": "airport",
+    "approx": false,
+    "streetViewEmbedUrl": ""
+  },
+  "kitakyushu-airport": {
+    "name": "北九州空港",
+    "nameJa": "北九州空港",
+    "lngLat": [
+      131.035,
+      33.8459
+    ],
+    "kind": "airport",
+    "approx": false,
+    "streetViewEmbedUrl": ""
+  },
+  "oita-airport": {
+    "name": "大分空港",
+    "nameJa": "大分空港",
+    "lngLat": [
+      131.737,
+      33.4794
+    ],
+    "kind": "airport",
+    "approx": false,
+    "streetViewEmbedUrl": ""
+  },
+  "saga-airport": {
+    "name": "佐賀空港",
+    "nameJa": "佐賀空港",
+    "lngLat": [
+      130.3022,
+      33.1497
+    ],
+    "kind": "airport",
+    "approx": false,
+    "streetViewEmbedUrl": ""
+  },
+  "nishiki": {
+    "name": "錦市場",
+    "nameJa": "錦市場",
+    "lngLat": [
+      135.765,
+      35.005
+    ],
+    "kind": "sight",
+    "approx": false,
+    "streetViewEmbedUrl": ""
+  },
+  "hanamikoji": {
+    "name": "祇園花見小路",
+    "nameJa": "花見小路",
+    "lngLat": [
+      135.7752,
+      35.0024
+    ],
+    "kind": "sight",
+    "approx": false,
+    "streetViewEmbedUrl": ""
+  },
+  "kinkakuji": {
+    "name": "金閣寺",
+    "nameJa": "金閣寺",
+    "lngLat": [
+      135.7292,
+      35.0394
+    ],
+    "kind": "sight",
+    "approx": false,
+    "streetViewEmbedUrl": ""
+  },
+  "kawaramachi": {
+    "name": "四條河原町商圈",
+    "nameJa": "四条河原町",
+    "lngLat": [
+      135.769,
+      35.0037
+    ],
+    "kind": "sight",
+    "approx": false,
+    "streetViewEmbedUrl": ""
+  },
+  "miyama": {
+    "name": "美山茅葺之里",
+    "nameJa": "美山かやぶきの里",
+    "lngLat": [
+      135.6247,
+      35.3215
+    ],
+    "kind": "sight",
+    "approx": true,
+    "streetViewEmbedUrl": ""
+  },
+  "ine": {
+    "name": "伊根灣舟屋",
+    "nameJa": "伊根の舟屋",
+    "lngLat": [
+      135.272,
+      35.6745
+    ],
+    "kind": "sight",
+    "approx": true,
+    "streetViewEmbedUrl": ""
+  },
+  "amanohashidate": {
+    "name": "天橋立",
+    "nameJa": "天橋立",
+    "lngLat": [
+      135.191,
+      35.57
+    ],
+    "kind": "sight",
+    "approx": false,
+    "streetViewEmbedUrl": ""
+  },
+  "kasamatsu": {
+    "name": "傘松公園",
+    "nameJa": "傘松公園",
+    "lngLat": [
+      135.1938,
+      35.5916
+    ],
+    "kind": "sight",
+    "approx": true,
+    "streetViewEmbedUrl": ""
+  },
+  "biwako": {
+    "name": "琵琶湖畔（大津）",
+    "nameJa": "琵琶湖",
+    "lngLat": [
+      135.8658,
+      35.0108
+    ],
+    "kind": "sight",
+    "approx": true,
+    "streetViewEmbedUrl": ""
+  },
+  "katsuoji": {
+    "name": "勝尾寺",
+    "nameJa": "勝尾寺",
+    "lngLat": [
+      135.4914,
+      34.8697
+    ],
+    "kind": "sight",
+    "approx": false,
+    "streetViewEmbedUrl": ""
+  },
+  "midosuji": {
+    "name": "御堂筋銀杏大道",
+    "nameJa": "御堂筋",
+    "lngLat": [
+      135.5005,
+      34.679
+    ],
+    "kind": "sight",
+    "approx": false,
+    "streetViewEmbedUrl": ""
+  },
+  "rinku-outlet": {
+    "name": "臨空 Premium Outlets",
+    "nameJa": "りんくうプレミアム・アウトレット",
+    "lngLat": [
+      135.2967,
+      34.4081
+    ],
+    "kind": "sight",
+    "approx": false,
+    "streetViewEmbedUrl": ""
+  },
+  "todaiji": {
+    "name": "奈良東大寺",
+    "nameJa": "東大寺",
+    "lngLat": [
+      135.8398,
+      34.689
+    ],
+    "kind": "sight",
+    "approx": false,
+    "streetViewEmbedUrl": ""
+  },
+  "nara-park": {
+    "name": "奈良梅花鹿公園",
+    "nameJa": "奈良公園",
+    "lngLat": [
+      135.8432,
+      34.6851
+    ],
+    "kind": "sight",
+    "approx": false,
+    "streetViewEmbedUrl": ""
+  },
+  "kitano-ijinkan": {
+    "name": "北野異人館街",
+    "nameJa": "北野異人館街",
+    "lngLat": [
+      135.1905,
+      34.7001
+    ],
+    "kind": "sight",
+    "approx": false,
+    "streetViewEmbedUrl": ""
+  },
+  "mosaic": {
+    "name": "MOSAIC 摩塞克廣場",
+    "nameJa": "umie MOSAIC",
+    "lngLat": [
+      135.1866,
+      34.6793
+    ],
+    "kind": "sight",
+    "approx": false,
+    "streetViewEmbedUrl": ""
+  },
+  "kikumasamune": {
+    "name": "菊正宗酒造記念館",
+    "nameJa": "菊正宗酒造記念館",
+    "lngLat": [
+      135.264,
+      34.7106
+    ],
+    "kind": "sight",
+    "approx": true,
+    "streetViewEmbedUrl": ""
+  },
+  "arima-zuihoji": {
+    "name": "有馬瑞寶寺公園",
+    "nameJa": "瑞宝寺公園",
+    "lngLat": [
+      135.2394,
+      34.802
+    ],
+    "kind": "sight",
+    "approx": true,
+    "streetViewEmbedUrl": ""
+  },
+  "arima-onsen": {
+    "name": "有馬溫泉古街",
+    "nameJa": "有馬温泉",
+    "lngLat": [
+      135.2475,
+      34.7973
+    ],
+    "kind": "sight",
+    "approx": false,
+    "streetViewEmbedUrl": ""
+  },
+  "marine-pia": {
+    "name": "三井 Outlet Park 瑪林匹亞神戶",
+    "nameJa": "三井アウトレットパーク マリンピア神戸",
+    "lngLat": [
+      135.0585,
+      34.6335
+    ],
+    "kind": "sight",
+    "approx": true,
+    "streetViewEmbedUrl": ""
+  },
+  "suma-aqualife": {
+    "name": "神戶須磨海洋世界",
+    "nameJa": "神戸須磨シーワールド",
+    "lngLat": [
+      135.1262,
+      34.6462
+    ],
+    "kind": "sight",
+    "approx": true,
+    "streetViewEmbedUrl": ""
+  },
+  "beppu": {
+    "name": "別府溫泉區",
+    "nameJa": "別府温泉",
+    "lngLat": [
+      131.4914,
+      33.2846
+    ],
+    "kind": "sight",
+    "approx": false,
+    "streetViewEmbedUrl": ""
+  },
+  "umitamago": {
+    "name": "大分海洋宮殿水族館 海之卵",
+    "nameJa": "うみたまご",
+    "lngLat": [
+      131.534,
+      33.2575
+    ],
+    "kind": "sight",
+    "approx": false,
+    "streetViewEmbedUrl": ""
+  },
+  "sakuranobaba": {
+    "name": "熊本 櫻之馬場 城彩苑",
+    "nameJa": "桜の馬場 城彩苑",
+    "lngLat": [
+      130.703,
+      32.804
+    ],
+    "kind": "sight",
+    "approx": false,
+    "streetViewEmbedUrl": ""
+  },
+  "tosu-outlet": {
+    "name": "鳥栖 Premium Outlets",
+    "nameJa": "鳥栖プレミアム・アウトレット",
+    "lngLat": [
+      130.5294,
+      33.3933
+    ],
+    "kind": "sight",
+    "approx": true,
+    "streetViewEmbedUrl": ""
+  },
+  "mojiko": {
+    "name": "門司港懷舊區",
+    "nameJa": "門司港レトロ",
+    "lngLat": [
+      130.962,
+      33.945
+    ],
+    "kind": "sight",
+    "approx": false,
+    "streetViewEmbedUrl": ""
+  },
+  "african-safari": {
+    "name": "九州自然野生動物園",
+    "nameJa": "九州自然動物公園アフリカンサファリ",
+    "lngLat": [
+      131.383,
+      33.407
+    ],
+    "kind": "sight",
+    "approx": true,
+    "streetViewEmbedUrl": ""
+  },
+  "yufuin": {
+    "name": "由布院",
+    "nameJa": "由布院",
+    "lngLat": [
+      131.3555,
+      33.2634
+    ],
+    "kind": "sight",
+    "approx": false,
+    "streetViewEmbedUrl": ""
+  },
+  "daikanbo": {
+    "name": "大觀峰展望台",
+    "nameJa": "大観峰",
+    "lngLat": [
+      131.0838,
+      32.9922
+    ],
+    "kind": "sight",
+    "approx": true,
+    "streetViewEmbedUrl": ""
+  },
+  "minamiaso-rail": {
+    "name": "南阿蘇鐵道（高森站）",
+    "nameJa": "南阿蘇鉄道 高森駅",
+    "lngLat": [
+      131.1221,
+      32.8277
+    ],
+    "kind": "sight",
+    "approx": true,
+    "streetViewEmbedUrl": ""
+  },
+  "ukiha-inari": {
+    "name": "浮羽稻荷神社",
+    "nameJa": "浮羽稲荷神社",
+    "lngLat": [
+      130.7939,
+      33.3381
+    ],
+    "kind": "sight",
+    "approx": true,
+    "streetViewEmbedUrl": ""
+  },
+  "lalaport-fukuoka": {
+    "name": "LaLaport 福岡",
+    "nameJa": "ららぽーと福岡",
+    "lngLat": [
+      130.4398,
+      33.5672
+    ],
+    "kind": "sight",
+    "approx": false,
+    "streetViewEmbedUrl": ""
+  },
+  "suizenji": {
+    "name": "水前寺成趣園",
+    "nameJa": "水前寺成趣園",
+    "lngLat": [
+      130.733,
+      32.7908
+    ],
+    "kind": "sight",
+    "approx": false,
+    "streetViewEmbedUrl": ""
+  },
+  "hita-kuncho": {
+    "name": "日田豆田町 薰長酒造",
+    "nameJa": "日田 豆田町 薫長酒造",
+    "lngLat": [
+      130.9363,
+      33.325
+    ],
+    "kind": "sight",
+    "approx": true,
+    "streetViewEmbedUrl": ""
+  },
+  "fukuoka-tenjin": {
+    "name": "福岡市區（天神）",
+    "nameJa": "天神",
+    "lngLat": [
+      130.3989,
+      33.5903
+    ],
+    "kind": "sight",
+    "approx": false,
+    "streetViewEmbedUrl": ""
+  },
+  "yutoku-inari": {
+    "name": "祐德稻荷神社",
+    "nameJa": "祐徳稲荷神社",
+    "lngLat": [
+      130.0962,
+      33.105
+    ],
+    "kind": "sight",
+    "approx": false,
+    "streetViewEmbedUrl": ""
+  },
+  "yabakei": {
+    "name": "耶馬溪 一目八景",
+    "nameJa": "耶馬溪 一目八景",
+    "lngLat": [
+      131.1288,
+      33.445
+    ],
+    "kind": "sight",
+    "approx": true,
+    "streetViewEmbedUrl": ""
+  },
+  "kamado-jinja": {
+    "name": "寶滿宮竈門神社",
+    "nameJa": "宝満宮竈門神社",
+    "lngLat": [
+      130.5445,
+      33.5296
+    ],
+    "kind": "sight",
+    "approx": false,
+    "streetViewEmbedUrl": ""
+  },
+  "takeo-library": {
+    "name": "武雄市圖書館",
+    "nameJa": "武雄市図書館",
+    "lngLat": [
+      130.0217,
+      33.1942
+    ],
+    "kind": "sight",
+    "approx": false,
+    "streetViewEmbedUrl": ""
+  },
+  "mifuneyama": {
+    "name": "御船山樂園",
+    "nameJa": "御船山楽園",
+    "lngLat": [
+      130.0163,
+      33.1867
+    ],
+    "kind": "sight",
+    "approx": true,
+    "streetViewEmbedUrl": ""
+  },
+  "saikei-park": {
+    "name": "西溪公園",
+    "nameJa": "西渓公園",
+    "lngLat": [
+      130.1101,
+      33.288
+    ],
+    "kind": "sight",
+    "approx": true,
+    "streetViewEmbedUrl": ""
+  }
+}

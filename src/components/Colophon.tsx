@@ -5,7 +5,6 @@ const Pending = () => <mark className="bg-yolk px-1 text-ink">待提供</mark>;
 /** 頁尾：旅行社資訊揭露（旅行業管理規則第 44 條）。尚未提供的欄位明確標「待提供」，不編造。 */
 export default function Colophon() {
   const rows: [string, string | null][] = [
-    ["種類", COMPANY.type],
     ["執照", COMPANY.license],
     ["品保協會", COMPANY.qualityAssurance],
     ["統一編號", COMPANY.taxId],

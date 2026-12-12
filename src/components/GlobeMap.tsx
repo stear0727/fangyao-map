@@ -53,6 +53,18 @@ type Props = {
   onUnsupported: () => void;
 };
 
+/** 起點到終點的大圓初始方位角（度，北方為 0，順時針） */
+function bearingBetween([lng1, lat1]: LngLat, [lng2, lat2]: LngLat) {
+  const r = Math.PI / 180;
+  const y = Math.sin((lng2 - lng1) * r) * Math.cos(lat2 * r);
+  const x = Math.cos(lat1 * r) * Math.sin(lat2 * r) - Math.sin(lat1 * r) * Math.cos(lat2 * r) * Math.cos((lng2 - lng1) * r);
+  return Math.atan2(y, x) / r;
+}
+
+// 機頭朝上（北）的飛機剪影
+const PLANE_SVG =
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>';
+
 function reducedMotion() {
   return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
@@ -84,6 +96,7 @@ export default function GlobeMap({
   const destMarkers = useRef(new Map<string, Marker>());
   const spotMarkers = useRef(new Map<string, Marker>());
   const orbiting = useRef(false);
+  const planeRef = useRef<Marker | null>(null);
   /** 景點避讓排版：在地圖建立時只註冊一次事件，內容隨狀態更新 */
   const layoutRef = useRef<() => void>(() => {});
   const [ready, setReady] = useState(false);
@@ -447,20 +460,61 @@ export default function GlobeMap({
       });
     }
 
+    // 飛機：先停在起點，起飛後跟著鏡頭中心沿航線前進，機頭永遠朝向目的地
+    let plane = planeRef.current;
+    const showPlane = !!src && far;
+    const onFlyMove = () => {
+      if (!plane) return;
+      const c = map.getCenter();
+      const here: LngLat = [c.lng, c.lat];
+      plane.setLngLat(here);
+      if (Math.hypot(here[0] - target.center[0], here[1] - target.center[1]) > 0.02) {
+        plane.setRotation(bearingBetween(here, target.center));
+      }
+    };
+    const hidePlane = () => {
+      map.off("move", onFlyMove);
+      // MapLibre 會自己改標記的 opacity（地球背面遮擋），所以直接從地圖移除
+      plane?.remove();
+    };
+    if (showPlane) {
+      if (!plane) {
+        const el = document.createElement("div");
+        el.className = "flight-plane";
+        el.innerHTML = PLANE_SVG;
+        plane = new Marker({ element: el, rotationAlignment: "map", pitchAlignment: "viewport" });
+        planeRef.current = plane;
+      }
+      plane.setLngLat([from.lng, from.lat]).setRotation(bearingBetween([from.lng, from.lat], target.center)).addTo(map);
+    }
+
+    let offLand = () => {};
     const timer = window.setTimeout(
       () => {
-        map.flyTo({ ...target, duration: view.kind === "point" ? 2600 : 3600, curve: 1.5, essential: true });
-        map.once("moveend", () => {
+        if (showPlane) map.on("move", onFlyMove);
+        // 只認這次飛行自己的 moveend；打斷環繞時 MapLibre 也會發 moveend，不能當成降落
+        const flight = Symbol("flight");
+        const onLand = (e: object) => {
+          if ((e as { flight?: symbol }).flight !== flight) return;
+          map.off("moveend", onLand);
+          hidePlane();
           src?.setData({ type: "FeatureCollection", features: [] });
           if (orbitAfter) {
             orbiting.current = true;
             map.easeTo({ bearing: map.getBearing() + 24, duration: 14000, easing: (t) => t });
           }
-        });
+        };
+        map.on("moveend", onLand);
+        map.flyTo({ ...target, duration: view.kind === "point" ? 2600 : 3600, curve: 1.5, essential: true }, { flight });
+        offLand = () => map.off("moveend", onLand);
       },
       src && far ? 500 : 0,
     );
-    return () => window.clearTimeout(timer);
+    return () => {
+      window.clearTimeout(timer);
+      offLand();
+      hidePlane();
+    };
     // view.key 代表鏡頭意圖；只有它改變才移動
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [view.key, ready]);

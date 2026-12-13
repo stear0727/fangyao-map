@@ -8,7 +8,8 @@
     ],
     "kind": "airport",
     "approx": false,
-    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300041!5m2!1szh-TW!2stw!6m8!1m7!1sCAoSFkNJSE0wb2dLRUlDQWdJRE1xTkw1TWc.!2m2!1d34.4343293!2d135.2435701!3f178.6!4f0!5f0.7820865974627469"
+    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300041!5m2!1szh-TW!2stw!6m8!1m7!1sCAoSFkNJSE0wb2dLRUlDQWdJRE1xTkw1TWc.!2m2!1d34.4343293!2d135.2435701!3f178.6!4f0!5f0.7820865974627469",
+    "note": "建在海上人工島的國際機場，抵達關西的第一站。"
   },
   "kitakyushu-airport": {
     "name": "北九州空港",
@@ -19,7 +20,8 @@
     ],
     "kind": "airport",
     "approx": false,
-    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300042!5m2!1szh-TW!2stw!6m8!1m7!1sCAoSF0NJSE0wb2dLRUlDQWdJQy1oLU9qa1FF!2m2!1d33.8390236!2d131.0353487!3f60!4f0!5f0.7820865974627469"
+    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300042!5m2!1szh-TW!2stw!6m8!1m7!1sCAoSF0NJSE0wb2dLRUlDQWdJQy1oLU9qa1FF!2m2!1d33.8390236!2d131.0353487!3f60!4f0!5f0.7820865974627469",
+    "note": "建在海上的北九州空港，抵達九州的第一站。"
   },
   "oita-airport": {
     "name": "大分空港",
@@ -30,7 +32,8 @@
     ],
     "kind": "airport",
     "approx": false,
-    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300043!5m2!1szh-TW!2stw!6m8!1m7!1sCAoSFkNJSE0wb2dLRUlDQWdJQ0tudExzUWc.!2m2!1d33.478528!2d131.735963!3f20!4f0!5f0.7820865974627469"
+    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300043!5m2!1szh-TW!2stw!6m8!1m7!1sCAoSFkNJSE0wb2dLRUlDQWdJQ0tudExzUWc.!2m2!1d33.478528!2d131.735963!3f20!4f0!5f0.7820865974627469",
+    "note": "國東半島海邊的大分空港，往別府、由布院最方便。"
   },
   "saga-airport": {
     "name": "佐賀空港",
@@ -41,7 +44,8 @@
     ],
     "kind": "airport",
     "approx": false,
-    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300044!5m2!1szh-TW!2stw!6m8!1m7!1sCAoSFkNJSE0wb2dLRUlDQWdJQ2NvcWFpRlE.!2m2!1d33.1533002!2d130.3030837!3f320!4f0!5f0.7820865974627469"
+    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300044!5m2!1szh-TW!2stw!6m8!1m7!1sCAoSFkNJSE0wb2dLRUlDQWdJQ2NvcWFpRlE.!2m2!1d33.1533002!2d130.3030837!3f320!4f0!5f0.7820865974627469",
+    "note": "有明海旁的佐賀空港，回程從這裡搭機。"
   },
   "nishiki": {
     "name": "錦市場",
@@ -52,7 +56,8 @@
     ],
     "kind": "sight",
     "approx": false,
-    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300000!5m2!1szh-TW!2stw!6m8!1m7!1smNHheGZG3fgGo38Rg_v00g!2m2!1d35.0049925!2d135.7650137!3f0!4f0!5f0.7820865974627469"
+    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300000!5m2!1szh-TW!2stw!6m8!1m7!1smNHheGZG3fgGo38Rg_v00g!2m2!1d35.0049925!2d135.7650137!3f0!4f0!5f0.7820865974627469",
+    "note": "約 400 公尺長的拱廊商店街，京都人買菜、吃小吃的地方。"
   },
   "hanamikoji": {
     "name": "祇園花見小路",
@@ -63,7 +68,8 @@
     ],
     "kind": "sight",
     "approx": false,
-    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300001!5m2!1szh-TW!2stw!6m8!1m7!1sYjVb0Huy74Yedg4ndmCDWg!2m2!1d35.0024036!2d135.7752169!3f90!4f0!5f0.7820865974627469"
+    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300001!5m2!1szh-TW!2stw!6m8!1m7!1sYjVb0Huy74Yedg4ndmCDWg!2m2!1d35.0024036!2d135.7752169!3f90!4f0!5f0.7820865974627469",
+    "note": "石板路兩旁是格子窗町家，祇園最有味道的一條街。"
   },
   "kinkakuji": {
     "name": "金閣寺",
@@ -74,7 +80,8 @@
     ],
     "kind": "sight",
     "approx": false,
-    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300002!5m2!1szh-TW!2stw!6m8!1m7!1sCAoSFkNJSE0wb2dLRUlDQWdJRHp1OVRZRGc.!2m2!1d35.03937!2d135.7292431!3f300!4f0!5f0.7820865974627469"
+    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300002!5m2!1szh-TW!2stw!6m8!1m7!1sCAoSFkNJSE0wb2dLRUlDQWdJRHp1OVRZRGc.!2m2!1d35.03937!2d135.7292431!3f300!4f0!5f0.7820865974627469",
+    "note": "貼滿金箔的舍利殿倒映在鏡湖池上。"
   },
   "kawaramachi": {
     "name": "四條河原町商圈",
@@ -85,7 +92,8 @@
     ],
     "kind": "sight",
     "approx": false,
-    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300003!5m2!1szh-TW!2stw!6m8!1m7!1sY52nsD84MV6nUs82RopETw!2m2!1d35.0037!2d135.769!3f270!4f0!5f0.7820865974627469"
+    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300003!5m2!1szh-TW!2stw!6m8!1m7!1sY52nsD84MV6nUs82RopETw!2m2!1d35.0037!2d135.769!3f270!4f0!5f0.7820865974627469",
+    "note": "京都最熱鬧的商圈，百貨、老舖和鴨川都在附近。"
   },
   "miyama": {
     "name": "美山茅葺之里",
@@ -96,7 +104,8 @@
     ],
     "kind": "sight",
     "approx": false,
-    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300004!5m2!1szh-TW!2stw!6m8!1m7!1sCAoSF0NJSE0wb2dLRUlDQWdJQzVtY1dsaXdF!2m2!1d35.3128968!2d135.6224911!3f180!4f0!5f0.7820865974627469"
+    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300004!5m2!1szh-TW!2stw!6m8!1m7!1sCAoSF0NJSE0wb2dLRUlDQWdJQzVtY1dsaXdF!2m2!1d35.3128968!2d135.6224911!3f180!4f0!5f0.7820865974627469",
+    "note": "山谷裡保留了幾十棟茅草屋頂的老房子，像走進日本舊時光。"
   },
   "ine": {
     "name": "伊根灣舟屋",
@@ -107,7 +116,8 @@
     ],
     "kind": "sight",
     "approx": false,
-    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300005!5m2!1szh-TW!2stw!6m8!1m7!1sbvsRRu_s1YGyFJFYuL-e_w!2m2!1d35.6759166!2d135.2876148!3f207.7!4f0!5f0.7820865974627469"
+    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300005!5m2!1szh-TW!2stw!6m8!1m7!1sbvsRRu_s1YGyFJFYuL-e_w!2m2!1d35.6759166!2d135.2876148!3f207.7!4f0!5f0.7820865974627469",
+    "note": "一樓停船、二樓住人的舟屋沿著海灣排成一圈。"
   },
   "amanohashidate": {
     "name": "天橋立",
@@ -118,7 +128,8 @@
     ],
     "kind": "sight",
     "approx": false,
-    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300006!5m2!1szh-TW!2stw!6m8!1m7!1sCAoSF0NJSE0wb2dLRUlDQWdJQ0N0TnlyakFF!2m2!1d35.5527494!2d135.1823728!3f353.9!4f0!5f0.7820865974627469"
+    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300006!5m2!1szh-TW!2stw!6m8!1m7!1sCAoSF0NJSE0wb2dLRUlDQWdJQ0N0TnlyakFF!2m2!1d35.5527494!2d135.1823728!3f353.9!4f0!5f0.7820865974627469",
+    "note": "一條長滿松樹的沙洲橫越海灣，名列日本三景。"
   },
   "kasamatsu": {
     "name": "傘松公園",
@@ -129,7 +140,8 @@
     ],
     "kind": "sight",
     "approx": false,
-    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300007!5m2!1szh-TW!2stw!6m8!1m7!1sCAoSF0NJSE0wb2dLRUlDQWdJRFg2Njc1a3dF!2m2!1d35.5866965!2d135.1950036!3f257.6!4f0!5f0.7820865974627469"
+    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300007!5m2!1szh-TW!2stw!6m8!1m7!1sCAoSF0NJSE0wb2dLRUlDQWdJRFg2Njc1a3dF!2m2!1d35.5866965!2d135.1950036!3f257.6!4f0!5f0.7820865974627469",
+    "note": "搭纜車上山，從展望台看天橋立像飛上天的龍。"
   },
   "biwako": {
     "name": "琵琶湖畔（大津）",
@@ -140,7 +152,8 @@
     ],
     "kind": "sight",
     "approx": false,
-    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300008!5m2!1szh-TW!2stw!6m8!1m7!1sCAoSF0NJSE0wb2dLRUlDQWdJRGMzWXFBcFFF!2m2!1d35.0019678!2d135.8917222!3f0!4f0!5f0.7820865974627469"
+    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300008!5m2!1szh-TW!2stw!6m8!1m7!1sCAoSF0NJSE0wb2dLRUlDQWdJRGMzWXFBcFFF!2m2!1d35.0019678!2d135.8917222!3f0!4f0!5f0.7820865974627469",
+    "note": "日本最大的湖，湖濱步道吹著風，很適合散步。"
   },
   "katsuoji": {
     "name": "勝尾寺",
@@ -151,7 +164,8 @@
     ],
     "kind": "sight",
     "approx": false,
-    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300009!5m2!1szh-TW!2stw!6m8!1m7!1sCAoSF0NJSE0wb2dLRUlDQWdJQ2NyNXY5NndF!2m2!1d34.8645487!2d135.4930704!3f353!4f0!5f0.7820865974627469"
+    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300009!5m2!1szh-TW!2stw!6m8!1m7!1sCAoSF0NJSE0wb2dLRUlDQWdJQ2NyNXY5NndF!2m2!1d34.8645487!2d135.4930704!3f353!4f0!5f0.7820865974627469",
+    "note": "寺裡到處擺滿祈求勝運的紅色達摩不倒翁。"
   },
   "midosuji": {
     "name": "御堂筋銀杏大道",
@@ -162,7 +176,8 @@
     ],
     "kind": "sight",
     "approx": false,
-    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300010!5m2!1szh-TW!2stw!6m8!1m7!1sBF7DkaIpfd8OdXtop3cZKw!2m2!1d34.679!2d135.5005!3f0!4f0!5f0.7820865974627469"
+    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300010!5m2!1szh-TW!2stw!6m8!1m7!1sBF7DkaIpfd8OdXtop3cZKw!2m2!1d34.679!2d135.5005!3f0!4f0!5f0.7820865974627469",
+    "note": "大阪的主幹道，入秋後兩排銀杏轉成金黃色。"
   },
   "rinku-outlet": {
     "name": "臨空 Premium Outlets",
@@ -173,7 +188,8 @@
     ],
     "kind": "sight",
     "approx": false,
-    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300011!5m2!1szh-TW!2stw!6m8!1m7!1spZulK3TRH3qEhG5WxbVs3w!2m2!1d34.4069873!2d135.2947983!3f134.7!4f0!5f0.7820865974627469"
+    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300011!5m2!1szh-TW!2stw!6m8!1m7!1spZulK3TRH3qEhG5WxbVs3w!2m2!1d34.4069873!2d135.2947983!3f134.7!4f0!5f0.7820865974627469",
+    "note": "關西機場對岸的海濱 Outlet，回程前最後採買。"
   },
   "todaiji": {
     "name": "奈良東大寺",
@@ -184,7 +200,8 @@
     ],
     "kind": "sight",
     "approx": false,
-    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300012!5m2!1szh-TW!2stw!6m8!1m7!1sCAoSFkNJSE0wb2dLRUlDQWdJQ2t0WV8yRFE.!2m2!1d34.689!2d135.8398!3f309!4f0!5f0.7820865974627469"
+    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300012!5m2!1szh-TW!2stw!6m8!1m7!1sCAoSFkNJSE0wb2dLRUlDQWdJQ2t0WV8yRFE.!2m2!1d34.689!2d135.8398!3f309!4f0!5f0.7820865974627469",
+    "note": "大佛殿裡坐著約 15 公尺高的盧舍那大佛。"
   },
   "nara-park": {
     "name": "奈良梅花鹿公園",
@@ -195,7 +212,8 @@
     ],
     "kind": "sight",
     "approx": false,
-    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300013!5m2!1szh-TW!2stw!6m8!1m7!1sCAoSF0NJSE0wb2dLRUlDQWdJRE92dEtlOFFF!2m2!1d34.6848616!2d135.8418176!3f40!4f0!5f0.7820865974627469"
+    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300013!5m2!1szh-TW!2stw!6m8!1m7!1sCAoSF0NJSE0wb2dLRUlDQWdJRE92dEtlOFFF!2m2!1d34.6848616!2d135.8418176!3f40!4f0!5f0.7820865974627469",
+    "note": "上千頭鹿在草地和寺院之間自在走動，會向人鞠躬討仙貝。"
   },
   "kitano-ijinkan": {
     "name": "北野異人館街",
@@ -206,7 +224,8 @@
     ],
     "kind": "sight",
     "approx": false,
-    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300014!5m2!1szh-TW!2stw!6m8!1m7!1sCAoSF0NJSE0wb2dLRUlDQWdJQzBzTnlXeXdF!2m2!1d34.7013855!2d135.1895189!3f17.5!4f0!5f0.7820865974627469"
+    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300014!5m2!1szh-TW!2stw!6m8!1m7!1sCAoSF0NJSE0wb2dLRUlDQWdJQzBzTnlXeXdF!2m2!1d34.7013855!2d135.1895189!3f17.5!4f0!5f0.7820865974627469",
+    "note": "明治時期外國人住過的洋館，紅磚的風見雞之館最有名。"
   },
   "mosaic": {
     "name": "MOSAIC 摩塞克廣場",
@@ -218,7 +237,8 @@
     "kind": "sight",
     "approx": false,
     "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300015!5m2!1szh-TW!2stw!6m8!1m7!1sCAoSF0NJSE0wb2dLRUlDQWdJRE1odDJxNmdF!2m2!1d34.6789717!2d135.1853217!3f116!4f0!5f0.7820865974627469",
-    "night": true
+    "night": true,
+    "note": "神戶港邊的購物廣場，傍晚看港塔與摩天輪亮燈。"
   },
   "kikumasamune": {
     "name": "菊正宗酒造記念館",
@@ -229,7 +249,8 @@
     ],
     "kind": "sight",
     "approx": false,
-    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300016!5m2!1szh-TW!2stw!6m8!1m7!1sCAoSF0NJSE0wb2dLRUlDQWdJRDRyZVhaamdF!2m2!1d34.7084135!2d135.2679213!3f215!4f0!5f0.7820865974627469"
+    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300016!5m2!1szh-TW!2stw!6m8!1m7!1sCAoSF0NJSE0wb2dLRUlDQWdJRDRyZVhaamdF!2m2!1d34.7084135!2d135.2679213!3f215!4f0!5f0.7820865974627469",
+    "note": "老字號清酒酒造的紀念館，看傳統釀酒工具還能試飲。"
   },
   "arima-zuihoji": {
     "name": "有馬瑞寶寺公園",
@@ -240,7 +261,8 @@
     ],
     "kind": "sight",
     "approx": false,
-    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300017!5m2!1szh-TW!2stw!6m8!1m7!1sCAoSFkNJSE0wb2dLRUlDQWdJRFNydlB2TEE.!2m2!1d34.7947333!2d135.2560717!3f60!4f0!5f0.7820865974627469"
+    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300017!5m2!1szh-TW!2stw!6m8!1m7!1sCAoSFkNJSE0wb2dLRUlDQWdJRFNydlB2TEE.!2m2!1d34.7947333!2d135.2560717!3f60!4f0!5f0.7820865974627469",
+    "note": "有馬溫泉旁的楓葉名所，秋天滿地紅葉。"
   },
   "arima-onsen": {
     "name": "有馬溫泉古街",
@@ -251,7 +273,8 @@
     ],
     "kind": "sight",
     "approx": false,
-    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300018!5m2!1szh-TW!2stw!6m8!1m7!1sAYRUz3Uh74jyW6tmPl1esg!2m2!1d34.7973!2d135.2475!3f0!4f0!5f0.7820865974627469"
+    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300018!5m2!1szh-TW!2stw!6m8!1m7!1sAYRUz3Uh74jyW6tmPl1esg!2m2!1d34.7973!2d135.2475!3f0!4f0!5f0.7820865974627469",
+    "note": "日本最古老的溫泉鄉之一，坡道小巷裡飄著湯煙。"
   },
   "marine-pia": {
     "name": "三井 Outlet Park 瑪林匹亞神戶",
@@ -262,7 +285,8 @@
     ],
     "kind": "sight",
     "approx": false,
-    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300019!5m2!1szh-TW!2stw!6m8!1m7!1sfxBxOjDq4ZOMU1Je6jJoaw!2m2!1d34.6273001!2d135.0482292!3f192!4f0!5f0.7820865974627469"
+    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300019!5m2!1szh-TW!2stw!6m8!1m7!1sfxBxOjDq4ZOMU1Je6jJoaw!2m2!1d34.6273001!2d135.0482292!3f192!4f0!5f0.7820865974627469",
+    "note": "面向明石海峽的海邊 Outlet，邊逛街邊看海。"
   },
   "suma-aqualife": {
     "name": "神戶須磨海洋世界",
@@ -273,7 +297,8 @@
     ],
     "kind": "sight",
     "approx": false,
-    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300020!5m2!1szh-TW!2stw!6m8!1m7!1smTMSFl3WF-MJf-UFVg1r8g!2m2!1d34.644626!2d135.1281348!3f169.5!4f0!5f0.7820865974627469"
+    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300020!5m2!1szh-TW!2stw!6m8!1m7!1smTMSFl3WF-MJf-UFVg1r8g!2m2!1d34.644626!2d135.1281348!3f169.5!4f0!5f0.7820865974627469",
+    "note": "可以近距離看虎鯨表演的海洋主題水族館。"
   },
   "beppu": {
     "name": "別府溫泉區",
@@ -284,7 +309,8 @@
     ],
     "kind": "sight",
     "approx": false,
-    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300021!5m2!1szh-TW!2stw!6m8!1m7!1sCAoSF0NJSE0wb2dLRUlDQWdJQzQ5dF9ObmdF!2m2!1d33.3155883!2d131.4852475!3f348!4f0!5f0.7820865974627469"
+    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300021!5m2!1szh-TW!2stw!6m8!1m7!1sCAoSF0NJSE0wb2dLRUlDQWdJQzQ5dF9ObmdF!2m2!1d33.3155883!2d131.4852475!3f348!4f0!5f0.7820865974627469",
+    "note": "日本湧出量最多的溫泉地，街上到處冒著白色湯煙。"
   },
   "umitamago": {
     "name": "大分海洋宮殿水族館 海之卵",
@@ -295,7 +321,8 @@
     ],
     "kind": "sight",
     "approx": false,
-    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300027!5m2!1szh-TW!2stw!6m8!1m7!1sCAoSF0NJSE0wb2dLRUlDQWdJREs1cGJ3bEFF!2m2!1d33.2587506!2d131.5364679!3f67!4f0!5f0.7820865974627469"
+    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300027!5m2!1szh-TW!2stw!6m8!1m7!1sCAoSF0NJSE0wb2dLRUlDQWdJREs1cGJ3bEFF!2m2!1d33.2587506!2d131.5364679!3f67!4f0!5f0.7820865974627469",
+    "note": "別府灣旁的水族館，可以和海象、海豚近距離互動。"
   },
   "sakuranobaba": {
     "name": "熊本 櫻之馬場 城彩苑",
@@ -306,7 +333,8 @@
     ],
     "kind": "sight",
     "approx": false,
-    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300024!5m2!1szh-TW!2stw!6m8!1m7!1sCAoSFkNJSE0wb2dLRUlDQWdJRE04ZFc3TGc.!2m2!1d32.8041019!2d130.7034842!3f281.5!4f0!5f0.7820865974627469"
+    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300024!5m2!1szh-TW!2stw!6m8!1m7!1sCAoSFkNJSE0wb2dLRUlDQWdJRE04ZFc3TGc.!2m2!1d32.8041019!2d130.7034842!3f281.5!4f0!5f0.7820865974627469",
+    "note": "熊本城下的美食與伴手禮街，抬頭就是熊本城。"
   },
   "tosu-outlet": {
     "name": "鳥栖 Premium Outlets",
@@ -317,7 +345,8 @@
     ],
     "kind": "sight",
     "approx": false,
-    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300028!5m2!1szh-TW!2stw!6m8!1m7!1sSWR_Y2I-Y-Hc7dTj2Nn9cg!2m2!1d33.404124!2d130.5127015!3f80!4f0!5f0.7820865974627469"
+    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300028!5m2!1szh-TW!2stw!6m8!1m7!1sSWR_Y2I-Y-Hc7dTj2Nn9cg!2m2!1d33.404124!2d130.5127015!3f80!4f0!5f0.7820865974627469",
+    "note": "九州規模最大的 Outlet 之一，國際品牌集中好逛。"
   },
   "mojiko": {
     "name": "門司港懷舊區",
@@ -328,7 +357,8 @@
     ],
     "kind": "sight",
     "approx": false,
-    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300029!5m2!1szh-TW!2stw!6m8!1m7!1sCAoSF0NJSE0wb2dLRUlDQWdJQ0UwN3pxdXdF!2m2!1d33.9462712!2d130.9626498!3f246!4f0!5f0.7820865974627469"
+    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300029!5m2!1szh-TW!2stw!6m8!1m7!1sCAoSF0NJSE0wb2dLRUlDQWdJQ0UwN3pxdXdF!2m2!1d33.9462712!2d130.9626498!3f246!4f0!5f0.7820865974627469",
+    "note": "大正時期的紅磚洋館圍繞著港灣，散步很有異國感。"
   },
   "african-safari": {
     "name": "九州自然野生動物園",
@@ -339,7 +369,8 @@
     ],
     "kind": "sight",
     "approx": false,
-    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300030!5m2!1szh-TW!2stw!6m8!1m7!1sCAoSF0NJSE0wb2dLRUlDQWdJRHhyWVhldndF!2m2!1d33.3540245!2d131.4114979!3f220!4f0!5f0.7820865974627469"
+    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300030!5m2!1szh-TW!2stw!6m8!1m7!1sCAoSF0NJSE0wb2dLRUlDQWdJRHhyWVhldndF!2m2!1d33.3540245!2d131.4114979!3f220!4f0!5f0.7820865974627469",
+    "note": "坐上叢林巴士，獅子、長頸鹿就在車窗外。"
   },
   "yufuin": {
     "name": "由布院",
@@ -350,7 +381,8 @@
     ],
     "kind": "sight",
     "approx": false,
-    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300022!5m2!1szh-TW!2stw!6m8!1m7!1sgYsCRUlqdeWrluoM0ZgXpw!2m2!1d33.2673584!2d131.3645024!3f71.7!4f0!5f0.7820865974627469"
+    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300022!5m2!1szh-TW!2stw!6m8!1m7!1sgYsCRUlqdeWrluoM0ZgXpw!2m2!1d33.2673584!2d131.3645024!3f71.7!4f0!5f0.7820865974627469",
+    "note": "由布岳山腳下的溫泉小鎮，湯之坪街道雜貨小店林立。"
   },
   "daikanbo": {
     "name": "大觀峰展望台",
@@ -361,7 +393,8 @@
     ],
     "kind": "sight",
     "approx": false,
-    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300025!5m2!1szh-TW!2stw!6m8!1m7!1sCAoSFkNJSE0wb2dLRUlDQWdJREUwWXZ3Wmc.!2m2!1d32.9983998!2d131.0709316!3f63.7!4f0!5f0.7820865974627469"
+    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300025!5m2!1szh-TW!2stw!6m8!1m7!1sCAoSFkNJSE0wb2dLRUlDQWdJREUwWXZ3Wmc.!2m2!1d32.9983998!2d131.0709316!3f63.7!4f0!5f0.7820865974627469",
+    "note": "阿蘇外輪山的展望台，眼前是整片火山口盆地與草原。"
   },
   "minamiaso-rail": {
     "name": "南阿蘇鐵道（高森站）",
@@ -372,7 +405,8 @@
     ],
     "kind": "sight",
     "approx": false,
-    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300031!5m2!1szh-TW!2stw!6m8!1m7!1sCAoSFkNJSE0wb2dLRUlDQWdJQzR3cDNLR3c.!2m2!1d32.8196028!2d131.1224619!3f10!4f0!5f0.7820865974627469"
+    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300031!5m2!1szh-TW!2stw!6m8!1m7!1sCAoSFkNJSE0wb2dLRUlDQWdJQzR3cDNLR3c.!2m2!1d32.8196028!2d131.1224619!3f10!4f0!5f0.7820865974627469",
+    "note": "小火車穿過阿蘇的田野與溪谷，車窗外是火山山景。"
   },
   "ukiha-inari": {
     "name": "浮羽稻荷神社",
@@ -383,7 +417,8 @@
     ],
     "kind": "sight",
     "approx": false,
-    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300026!5m2!1szh-TW!2stw!6m8!1m7!1sCAoSFkNJSE0wb2dLRUlDQWdJRFN5cF9oU2c.!2m2!1d33.3230078!2d130.7917393!3f280!4f0!5f0.7820865974627469"
+    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300026!5m2!1szh-TW!2stw!6m8!1m7!1sCAoSFkNJSE0wb2dLRUlDQWdJRFN5cF9oU2c.!2m2!1d33.3230078!2d130.7917393!3f280!4f0!5f0.7820865974627469",
+    "note": "沿著山坡一路排上去的紅色鳥居，可以俯瞰筑後平原。"
   },
   "lalaport-fukuoka": {
     "name": "LaLaport 福岡",
@@ -394,7 +429,8 @@
     ],
     "kind": "sight",
     "approx": false,
-    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300023!5m2!1szh-TW!2stw!6m8!1m7!1sCAoSF0NJSE0wb2dLRUlDQWdJRDI0LS15MndF!2m2!1d33.5648836!2d130.4394744!3f131!4f0!5f0.7820865974627469"
+    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300023!5m2!1szh-TW!2stw!6m8!1m7!1sCAoSF0NJSE0wb2dLRUlDQWdJRDI0LS15MndF!2m2!1d33.5648836!2d130.4394744!3f131!4f0!5f0.7820865974627469",
+    "note": "福岡的大型購物中心，門口站著等身大鋼彈。"
   },
   "suizenji": {
     "name": "水前寺成趣園",
@@ -405,7 +441,8 @@
     ],
     "kind": "sight",
     "approx": false,
-    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300032!5m2!1szh-TW!2stw!6m8!1m7!1sCAoSF0NJSE0wb2dLRUlDQWdJRDRxOUdZd2dF!2m2!1d32.7909047!2d130.7352841!3f73.7!4f0!5f0.7820865974627469"
+    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300032!5m2!1szh-TW!2stw!6m8!1m7!1sCAoSF0NJSE0wb2dLRUlDQWdJRDRxOUdZd2dF!2m2!1d32.7909047!2d130.7352841!3f73.7!4f0!5f0.7820865974627469",
+    "note": "江戶時代的迴遊式庭園，造景裡有一座小富士山。"
   },
   "hita-kuncho": {
     "name": "日田豆田町 薰長酒造",
@@ -416,7 +453,8 @@
     ],
     "kind": "sight",
     "approx": false,
-    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300033!5m2!1szh-TW!2stw!6m8!1m7!1sCAoSFkNJSE0wb2dLRUlDQWdJREU2WWpvVUE.!2m2!1d33.3288817!2d130.9373583!3f0!4f0!5f0.7820865974627469"
+    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300033!5m2!1szh-TW!2stw!6m8!1m7!1sCAoSFkNJSE0wb2dLRUlDQWdJREU2WWpvVUE.!2m2!1d33.3288817!2d130.9373583!3f0!4f0!5f0.7820865974627469",
+    "note": "日田豆田町保留江戶時代的街屋，薰長酒造可以參觀試飲。"
   },
   "fukuoka-tenjin": {
     "name": "福岡市區（天神）",
@@ -427,7 +465,8 @@
     ],
     "kind": "sight",
     "approx": false,
-    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300034!5m2!1szh-TW!2stw!6m8!1m7!1sDs1jLrOSotswHyd5lMSpIg!2m2!1d33.5912969!2d130.399086!3f113.2!4f0!5f0.7820865974627469"
+    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300034!5m2!1szh-TW!2stw!6m8!1m7!1sDs1jLrOSotswHyd5lMSpIg!2m2!1d33.5912969!2d130.399086!3f113.2!4f0!5f0.7820865974627469",
+    "note": "福岡最熱鬧的商業區，百貨與地下街一路相連。"
   },
   "yutoku-inari": {
     "name": "祐德稻荷神社",
@@ -438,7 +477,8 @@
     ],
     "kind": "sight",
     "approx": false,
-    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300035!5m2!1szh-TW!2stw!6m8!1m7!1sCAoSHENJQUJJaEFHYnp6ZzV5cTZsbWZQcXF3QUNHcnY.!2m2!1d33.073778!2d130.1079317!3f320!4f0!5f0.7820865974627469"
+    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300035!5m2!1szh-TW!2stw!6m8!1m7!1sCAoSHENJQUJJaEFHYnp6ZzV5cTZsbWZQcXF3QUNHcnY.!2m2!1d33.073778!2d130.1079317!3f320!4f0!5f0.7820865974627469",
+    "note": "朱紅色的本殿架在山崖上，被稱為日本三大稻荷之一。"
   },
   "yabakei": {
     "name": "耶馬溪 一目八景",
@@ -449,7 +489,8 @@
     ],
     "kind": "sight",
     "approx": false,
-    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300036!5m2!1szh-TW!2stw!6m8!1m7!1sCAoSF0NJSE0wb2dLRUlDQWdJQ0c3WTZzLUFF!2m2!1d33.3718185!2d131.1650696!3f260!4f0!5f0.7820865974627469"
+    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300036!5m2!1szh-TW!2stw!6m8!1m7!1sCAoSF0NJSE0wb2dLRUlDQWdJQ0c3WTZzLUFF!2m2!1d33.3718185!2d131.1650696!3f260!4f0!5f0.7820865974627469",
+    "note": "從展望台一眼望盡八處奇岩山景，秋天楓紅最美。"
   },
   "kamado-jinja": {
     "name": "寶滿宮竈門神社",
@@ -460,7 +501,8 @@
     ],
     "kind": "sight",
     "approx": false,
-    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300037!5m2!1szh-TW!2stw!6m8!1m7!1sCAoSFkNJSE0wb2dLRUlDQWdJRGM3WkRHUFE.!2m2!1d33.5289948!2d130.5522527!3f339!4f0!5f0.7820865974627469"
+    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300037!5m2!1szh-TW!2stw!6m8!1m7!1sCAoSFkNJSE0wb2dLRUlDQWdJRGM3WkRHUFE.!2m2!1d33.5289948!2d130.5522527!3f339!4f0!5f0.7820865974627469",
+    "note": "寶滿山腳下的古老神社，秋天參道兩旁一片紅葉。"
   },
   "takeo-library": {
     "name": "武雄市圖書館",
@@ -471,7 +513,8 @@
     ],
     "kind": "sight",
     "approx": false,
-    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300038!5m2!1szh-TW!2stw!6m8!1m7!1stpC2LHFL-siPkILlRlOqbg!2m2!1d33.1891218!2d130.0237505!3f244.8!4f0!5f0.7820865974627469"
+    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300038!5m2!1szh-TW!2stw!6m8!1m7!1stpC2LHFL-siPkILlRlOqbg!2m2!1d33.1891218!2d130.0237505!3f244.8!4f0!5f0.7820865974627469",
+    "note": "挑高的木造書牆圍繞整個空間，像走進書的森林。"
   },
   "mifuneyama": {
     "name": "御船山樂園",
@@ -482,7 +525,8 @@
     ],
     "kind": "sight",
     "approx": false,
-    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300039!5m2!1szh-TW!2stw!6m8!1m7!1sCAoSF0NJSE0wb2dLRUlDQWdJQ3EtOTYxdWdF!2m2!1d33.1821837!2d130.0178635!3f340!4f0!5f0.7820865974627469"
+    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300039!5m2!1szh-TW!2stw!6m8!1m7!1sCAoSF0NJSE0wb2dLRUlDQWdJQ3EtOTYxdWdF!2m2!1d33.1821837!2d130.0178635!3f340!4f0!5f0.7820865974627469",
+    "note": "斷崖下的大庭園，春天杜鵑、秋天紅葉。"
   },
   "saikei-park": {
     "name": "西溪公園",
@@ -493,6 +537,46 @@
     ],
     "kind": "sight",
     "approx": false,
-    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300040!5m2!1szh-TW!2stw!6m8!1m7!1sTju7ynXr_ntBSxd48A_6Zg!2m2!1d33.2575004!2d130.0888427!3f220!4f0!5f0.7820865974627469"
+    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300040!5m2!1szh-TW!2stw!6m8!1m7!1sTju7ynXr_ntBSxd48A_6Zg!2m2!1d33.2575004!2d130.0888427!3f220!4f0!5f0.7820865974627469",
+    "note": "佐賀多久的日式庭園，池塘與老樹安靜清幽。"
+  },
+  "khh": {
+    "name": "高雄國際機場",
+    "nameJa": "高雄国際空港",
+    "lngLat": [
+      120.3497,
+      22.5771
+    ],
+    "kind": "airport",
+    "approx": true,
+    "streetViewEmbedUrl": "",
+    "home": true,
+    "note": "從高雄小港機場出發。"
+  },
+  "tpe": {
+    "name": "桃園國際機場",
+    "nameJa": "桃園国際空港",
+    "lngLat": [
+      121.2329,
+      25.0797
+    ],
+    "kind": "airport",
+    "approx": true,
+    "streetViewEmbedUrl": "",
+    "home": true,
+    "note": "從桃園機場出發。"
+  },
+  "taiwan": {
+    "name": "台灣",
+    "nameJa": "台湾",
+    "lngLat": [
+      120.97,
+      23.75
+    ],
+    "kind": "airport",
+    "approx": true,
+    "streetViewEmbedUrl": "",
+    "home": true,
+    "note": "出發機場依出團公告。"
   }
 }

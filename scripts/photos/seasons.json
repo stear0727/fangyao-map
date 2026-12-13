@@ -1,0 +1,44 @@
+{
+ "kiyomizu": [
+  "maple",
+  "sakura"
+ ],
+ "arashiyama": [
+  "maple",
+  "sakura"
+ ],
+ "tofukuji": [
+  "maple"
+ ],
+ "katsuoji": [
+  "maple"
+ ],
+ "arima-zuihoji": [
+  "maple"
+ ],
+ "yabakei": [
+  "maple"
+ ],
+ "mifuneyama": [
+  "maple",
+  "sakura"
+ ],
+ "kinrinko": [
+  "maple"
+ ],
+ "yufuin": [
+  "maple"
+ ],
+ "osaka-castle": [
+  "sakura"
+ ],
+ "miyama": [
+  "snow"
+ ],
+ "kinkakuji": [
+  "snow"
+ ],
+ "kokonoe": [
+  "maple"
+ ]
+}

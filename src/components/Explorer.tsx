@@ -6,10 +6,13 @@ import {
   destinations,
   getDestination,
   getRoute,
+  getWalk,
   spots as allSpots,
   spotsOf,
   tours,
   type LngLat,
+  type Stop,
+  type Transport,
 } from "@/lib/data";
 import type { GridRefs, Pin, RouteLine, ViewIntent } from "./GlobeMap";
 import HomePanel from "./HomePanel";
@@ -20,6 +23,8 @@ import TourPlayer from "./TourPlayer";
 import StreetViewDialog, { type StreetViewTarget } from "./StreetViewDialog";
 import SeasonFx from "./SeasonFx";
 import AmbienceControls from "./AmbienceControls";
+import PhotoCard from "./PhotoCard";
+import { photosOf, preloadPhoto } from "@/lib/photos";
 import { loadPrefs, savePrefs, seasonFor, setSoundEnabled, type AmbiencePrefs } from "@/lib/ambience";
 
 const GlobeMap = dynamic(() => import("./GlobeMap"), {
@@ -31,6 +36,13 @@ const GlobeMap = dynamic(() => import("./GlobeMap"), {
 
 const EMPTY_LINES: RouteLine[] = [];
 
+/** 兩站之間搭什麼：相鄰兩站照資料（後一站記的交通工具），跳站時有台灣端就搭飛機，否則遊覽車 */
+function legTransport(a: Stop, b: Stop): Transport {
+  const later = a.seq < b.seq ? b : a;
+  if (Math.abs(a.seq - b.seq) === 1) return later.transport;
+  return a.home || b.home ? "flight" : "bus";
+}
+
 export default function Explorer() {
   const [destSlug, setDestSlug] = useState<string | null>(null);
   const [spotId, setSpotId] = useState<string | null>(null);
@@ -39,6 +51,11 @@ export default function Explorer() {
   /** 路線模式的焦點：某一天，或某一站（以全程站序表示） */
   const [focusDay, setFocusDay] = useState<number | null>(null);
   const [focusSeq, setFocusSeq] = useState<number | null>(null);
+  /** 帶我走一遍：上一個停留的站（決定這一段從哪裡出發） */
+  const [prevSeq, setPrevSeq] = useState<number | null>(null);
+  /** 移動中的交通工具；略過按鈕每按一次加一 */
+  const [transit, setTransit] = useState<Transport | null>(null);
+  const [skip, setSkip] = useState(0);
   const [streetView, setStreetView] = useState<StreetViewTarget | null>(null);
   /** 「帶我走一遍」：off 沒在導覽；playing 自動前進；paused 停在目前這站 */
   const [walk, setWalk] = useState<"off" | "playing" | "paused">("off");
@@ -48,6 +65,10 @@ export default function Explorer() {
   const panelRef = useRef<HTMLElement>(null);
   /** 氣氛特效的開關（伺服器端先用預設值，載入後再讀使用者存的設定） */
   const [prefs, setPrefs] = useState<AmbiencePrefs>({ fx: false, terrain: true, sound: false });
+  /** 鏡頭最後一次降落的 view.key；與目前鏡頭目標相同代表「已到站」 */
+  const [arrivedKey, setArrivedKey] = useState<string | null>(null);
+  /** 使用者關掉照片卡的那一站（換站後自動恢復） */
+  const [closedKey, setClosedKey] = useState<string | null>(null);
 
   const dest = getDestination(destSlug);
   const destSpots = useMemo(() => (dest ? spotsOf(dest.slug) : []), [dest]);
@@ -55,7 +76,9 @@ export default function Explorer() {
   const tour = tours.find((t) => t.id === tourId) ?? null;
   const route = useMemo(() => getRoute(tourId), [tourId]);
   const routeStops = useMemo(() => route?.flatMap((d) => d.stops) ?? [], [route]);
-  const focusStop = routeStops.find((s) => s.seq === focusSeq) ?? null;
+  /** 帶我走一遍的完整順序：台灣出發 → 每日路線 → 回到台灣 */
+  const walkStops = useMemo(() => getWalk(tourId, route), [tourId, route]);
+  const focusStop = walkStops.find((s) => s.seq === focusSeq) ?? routeStops.find((s) => s.seq === focusSeq) ?? null;
   // 行程有楓紅主題就飄楓葉，否則依日本當季（月份要在瀏覽器端算，避免與預先產生的頁面不一致）
   const [now, setNow] = useState<Date | null>(null);
   const season = now ? seasonFor(tour?.title, now) : null;
@@ -176,40 +199,29 @@ export default function Explorer() {
   // ---- 帶我走一遍 ----
   const goToStop = useCallback(
     (seq: number) => {
-      const s = routeStops.find((x) => x.seq === seq);
+      const s = walkStops.find((x) => x.seq === seq);
       if (!s) return;
+      setPrevSeq(focusSeq);
       setFocusSeq(seq);
       setFocusDay(s.day);
       scrollPanelTo(`stop-${seq}`);
     },
-    [routeStops, scrollPanelTo],
+    [walkStops, focusSeq, scrollPanelTo],
   );
 
   const startWalk = useCallback(() => {
-    if (!routeStops.length) return;
+    if (!walkStops.length) return;
     setWalk("playing");
-    goToStop(1);
-  }, [routeStops, goToStop]);
+    setPrevSeq(null);
+    goToStop(walkStops[0].seq);
+  }, [walkStops, goToStop]);
 
   const stopWalk = useCallback(() => {
     setWalk("off");
+    setPrevSeq(null);
     setFocusSeq(null);
     setFocusDay(null);
   }, []);
-
-  // 自動前進：飛過去約 3 秒，再停留約 4 秒；最後一站之後回到全程路線
-  useEffect(() => {
-    if (walk !== "playing" || focusSeq == null) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const timer = window.setTimeout(
-      () => {
-        if (focusSeq >= routeStops.length) stopWalk();
-        else goToStop(focusSeq + 1);
-      },
-      reduce ? 4500 : 7000,
-    );
-    return () => window.clearTimeout(timer);
-  }, [walk, focusSeq, routeStops.length, goToStop, stopWalk]);
 
   const openStreetView = useCallback(
     (t: StreetViewTarget) => {
@@ -257,8 +269,21 @@ export default function Explorer() {
 
   const view: ViewIntent = useMemo(() => {
     if (route) {
-      if (focusStop)
-        return { kind: "point", key: `stop-${tourId}-${focusStop.seq}`, center: focusStop.lngLat, zoom: 15.6, pitch: 58, bearing: -15 };
+      if (focusStop) {
+        const walking = walk !== "off";
+        const i = walkStops.findIndex((s) => s.seq === focusStop.seq);
+        const prev = walking ? walkStops.find((s) => s.seq === prevSeq) : undefined;
+        const after = walking && i >= 0 ? walkStops[i + 1] : undefined;
+        return {
+          kind: "point",
+          key: `stop-${tourId}-${focusStop.seq}`,
+          center: focusStop.lngLat,
+          // 台灣出發／回程看整個機場周邊，日本各站拉近看街區
+          ...(focusStop.home ? { zoom: 8.5, pitch: 25, bearing: 0 } : { zoom: 15.6, pitch: 58, bearing: -15 }),
+          leg: prev ? { from: prev.lngLat, transport: legTransport(prev, focusStop) } : undefined,
+          next: after ? legTransport(focusStop, after) : undefined,
+        };
+      }
       const day = focusDay ? route.find((d) => d.day === focusDay) : null;
       if (day && day.stops.length)
         return { kind: "fit", key: `day-${tourId}-${day.day}`, points: day.stops.map((s) => s.lngLat), maxZoom: 13.5, pitch: 35, bearing: 0 };
@@ -276,9 +301,55 @@ export default function Explorer() {
         orbit: true,
       };
     return { kind: "home", key: "home" };
-  }, [route, focusStop, focusDay, tourId, routeStops, spot, dest, destSpots]);
+  }, [route, focusStop, focusDay, tourId, routeStops, walk, walkStops, prevSeq, spot, dest, destSpots]);
 
   const activePinId = route ? (focusStop ? `stop:${focusStop.seq}` : null) : spotId;
+
+  // ---- 到站照片卡 ----
+  const arrived = arrivedKey === view.key;
+  const cardPhotos = useMemo(
+    () => photosOf(route ? focusStop?.id : spot?.id, season),
+    [route, focusStop, spot, season],
+  );
+  const card = (() => {
+    if (!arrived || closedKey === view.key || !cardPhotos.length) return null;
+    if (route && focusStop) {
+      const day = route.find((d) => d.day === focusStop.day)!;
+      return {
+        target: focusStop,
+        badge: `D${day.day}・第 ${focusStop.seq} 站`,
+        color: day.color,
+        onColor: day.onColor,
+      };
+    }
+    if (!route && spot && dest) {
+      return {
+        target: { ...spot, note: spot.note },
+        badge: `${destSpots.findIndex((x) => x.id === spot.id) + 1}・${dest.name}`,
+        color: dest.color,
+        onColor: dest.onColor,
+      };
+    }
+    return null;
+  })();
+
+  // 帶我走一遍：到站後停留（有照片 6 秒、沒照片 3.5 秒）再飛下一站；萬一沒收到到站訊號，10 秒後也會前進
+  useEffect(() => {
+    if (walk !== "playing" || focusSeq == null) return;
+    const delay = arrived ? (cardPhotos.length ? 6000 : 3500) : 14000;
+    const last = walkStops[walkStops.length - 1]?.seq ?? 0;
+    const timer = window.setTimeout(() => {
+      if (focusSeq >= last) stopWalk();
+      else goToStop(focusSeq + 1);
+    }, delay);
+    return () => window.clearTimeout(timer);
+  }, [walk, focusSeq, arrived, cardPhotos.length, walkStops, goToStop, stopWalk]);
+
+  // 導覽中先載入下一站的照片
+  useEffect(() => {
+    if (walk === "off" || focusSeq == null) return;
+    preloadPhoto(photosOf(walkStops.find((s) => s.seq === focusSeq + 1)?.id, season)[0]);
+  }, [walk, focusSeq, walkStops, season]);
 
   // 路線模式的格線座標用站序對照
   const stopGrid = useMemo(() => {
@@ -309,16 +380,36 @@ export default function Explorer() {
             onSelectDest={selectDest}
             onSelectPin={onSelectPin}
             onGrid={setGrid}
+            onArrive={setArrivedKey}
+            onTransit={setTransit}
+            skip={skip}
             onUnsupported={onUnsupported}
           />
           <SeasonFx season={prefs.fx ? season : null} />
           <AmbienceControls prefs={prefs} season={season} onChange={changePrefs} />
+          {card && (
+            <PhotoCard
+              key={view.key}
+              photos={cardPhotos}
+              badge={card.badge}
+              color={card.color}
+              onColor={card.onColor}
+              name={card.target.name}
+              note={card.target.note}
+              onStreetView={() => openStreetView(card.target)}
+              onClose={() => setClosedKey(view.key)}
+            />
+          )}
           <IndexTabs active={destSlug} onSelect={selectDest} />
           {walk !== "off" && route && focusStop && (
             <TourPlayer
               route={route}
               stop={focusStop}
               total={routeStops.length}
+              first={walkStops[0]?.seq ?? 1}
+              last={walkStops[walkStops.length - 1]?.seq ?? routeStops.length}
+              transit={transit}
+              onSkip={() => setSkip((n) => n + 1)}
               playing={walk === "playing"}
               onToggle={() => setWalk((w) => (w === "playing" ? "paused" : "playing"))}
               onPrev={() => goToStop(focusStop.seq - 1)}
@@ -380,6 +471,7 @@ export default function Explorer() {
             }}
             onFocusStop={(seq, day) => {
               // 導覽中點某一站：從那一站接著走
+              setPrevSeq(focusSeq);
               setFocusSeq(seq);
               setFocusDay(day);
             }}

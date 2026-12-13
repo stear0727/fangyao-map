@@ -105,9 +105,19 @@ type PlaceRecord = {
   streetViewEmbedUrl: string;
   /** 夜景站：鏡頭到這裡時地圖自動切成夜晚色調 */
   night?: boolean;
+  /** 到站照片卡上的一句介紹 */
+  note?: string;
+  /** 台灣的出發／回程機場：只在「帶我走一遍」出現，不畫進每日路線 */
+  home?: boolean;
 };
 
-type ItineraryRecord = { day: number; title: string; stops: string[]; note?: string };
+/** 這一段怎麼到下一站：飛機或遊覽車 */
+export type Transport = "flight" | "bus";
+
+/** 行程裡的一站：直接寫地點 id，或寫成物件註明「怎麼到這一站」（沒填預設遊覽車） */
+type StopRecord = string | { id: string; transport?: Transport };
+
+type ItineraryRecord = { day: number; title: string; stops: StopRecord[]; note?: string };
 
 const places = placesJson as unknown as Record<string, PlaceRecord>;
 const itineraries = itinerariesJson as unknown as Record<string, ItineraryRecord[]>;
@@ -124,7 +134,11 @@ export type Stop = {
   /** 夜景站：鏡頭到這裡時地圖自動切成夜晚色調 */
   night?: boolean;
   note?: string;
-  /** 全程第幾站（地圖上的編號） */
+  /** 到這一站搭的交通工具（從上一站出發的那一段） */
+  transport: Transport;
+  /** 台灣的出發／回程機場 */
+  home?: boolean;
+  /** 全程第幾站（地圖上的編號）；台灣出發是 0，回到台灣是最後一站 +1 */
   seq: number;
   day: number;
 };
@@ -141,7 +155,7 @@ export const DAY_INKS: { color: string; onColor: string }[] = [
   { color: "#1a1a1a", onColor: "#ffffff" },
 ];
 
-function resolvePlace(id: string): Omit<Stop, "seq" | "day"> | null {
+function resolvePlace(id: string): Omit<Stop, "seq" | "day" | "transport"> | null {
   const s = spots.find((x) => x.id === id);
   if (s)
     return {
@@ -157,7 +171,24 @@ function resolvePlace(id: string): Omit<Stop, "seq" | "day"> | null {
     };
   const p = places[id];
   if (!p) return null;
-  return { id, name: p.name, nameJa: p.nameJa, lngLat: p.lngLat, kind: p.kind, approx: p.approx, streetViewEmbedUrl: p.streetViewEmbedUrl, night: p.night };
+  return {
+    id,
+    name: p.name,
+    nameJa: p.nameJa,
+    lngLat: p.lngLat,
+    kind: p.kind,
+    approx: p.approx,
+    streetViewEmbedUrl: p.streetViewEmbedUrl,
+    night: p.night,
+    note: p.note,
+    home: p.home,
+  };
+}
+
+function resolveStop(r: StopRecord) {
+  const { id, transport = "bus" } = typeof r === "string" ? { id: r } : r;
+  const p = resolvePlace(id);
+  return p ? { ...p, transport } : null;
 }
 
 export function getRoute(tourId: string | null | undefined): RouteDay[] | null {
@@ -171,10 +202,26 @@ export function getRoute(tourId: string | null | undefined): RouteDay[] | null {
     note: d.note,
     ...DAY_INKS[i % DAY_INKS.length],
     stops: d.stops
-      .map((id) => resolvePlace(id))
-      .filter((p): p is NonNullable<typeof p> => p != null)
+      .map(resolveStop)
+      .filter((p): p is NonNullable<typeof p> => p != null && !p.home)
       .map((p) => ({ ...p, seq: ++seq, day: d.day })),
   }));
+}
+
+/** 「帶我走一遍」的完整順序：台灣出發（第 0 站）→ 每日路線 → 回到台灣 */
+export function getWalk(tourId: string | null | undefined, route: RouteDay[] | null): Stop[] {
+  const it = tourId ? itineraries[tourId] : null;
+  if (!it || !route) return [];
+  const stops = route.flatMap((d) => d.stops);
+  const homeOf = (r: StopRecord | undefined, seq: number, day: number): Stop | null => {
+    const p = r ? resolveStop(r) : null;
+    return p?.home ? { ...p, seq, day } : null;
+  };
+  const first = it[0];
+  const last = it[it.length - 1];
+  const depart = homeOf(first?.stops[0], 0, first?.day ?? 1);
+  const back = homeOf(last?.stops[last.stops.length - 1], stops.length + 1, last?.day ?? 1);
+  return [...(depart ? [depart] : []), ...stops, ...(back ? [back] : [])];
 }
 
 export function hasRoute(tourId: string) {

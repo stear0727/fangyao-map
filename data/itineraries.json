@@ -4,7 +4,13 @@
       "day": 1,
       "title": "高雄 ✈ 關西 → 宇治平等院、綠茶古街",
       "stops": [
-        "kix",
+        {
+          "id": "khh"
+        },
+        {
+          "id": "kix",
+          "transport": "flight"
+        },
         "byodoin"
       ]
     },
@@ -37,7 +43,11 @@
       "day": 5,
       "title": "關西機場 ✈ 高雄",
       "stops": [
-        "kix"
+        "kix",
+        {
+          "id": "khh",
+          "transport": "flight"
+        }
       ]
     }
   ],
@@ -46,7 +56,13 @@
       "day": 1,
       "title": "高雄 ✈ 北九州 → 別府溫泉區",
       "stops": [
-        "kitakyushu-airport",
+        {
+          "id": "khh"
+        },
+        {
+          "id": "kitakyushu-airport",
+          "transport": "flight"
+        },
         "beppu"
       ]
     },
@@ -79,7 +95,11 @@
       "day": 5,
       "title": "北九州 ✈ 高雄",
       "stops": [
-        "kitakyushu-airport"
+        "kitakyushu-airport",
+        {
+          "id": "khh",
+          "transport": "flight"
+        }
       ]
     }
   ],
@@ -88,7 +108,13 @@
       "day": 1,
       "title": "桃園 ✈ 大分 → 別府溫泉區",
       "stops": [
-        "oita-airport",
+        {
+          "id": "tpe"
+        },
+        {
+          "id": "oita-airport",
+          "transport": "flight"
+        },
         "beppu"
       ]
     },
@@ -125,7 +151,11 @@
       "title": "太宰府天滿宮 → 大分 ✈ 桃園",
       "stops": [
         "dazaifu",
-        "oita-airport"
+        "oita-airport",
+        {
+          "id": "tpe",
+          "transport": "flight"
+        }
       ]
     }
   ],
@@ -134,7 +164,13 @@
       "day": 1,
       "title": "台北 ✈ 大分 → 別府溫泉區",
       "stops": [
-        "oita-airport",
+        {
+          "id": "taiwan"
+        },
+        {
+          "id": "oita-airport",
+          "transport": "flight"
+        },
         "beppu"
       ]
     },
@@ -168,7 +204,11 @@
       "stops": [
         "kinrinko",
         "yufuin",
-        "oita-airport"
+        "oita-airport",
+        {
+          "id": "taiwan",
+          "transport": "flight"
+        }
       ]
     }
   ],
@@ -177,7 +217,13 @@
       "day": 1,
       "title": "台北 ✈ 大分",
       "stops": [
-        "oita-airport"
+        {
+          "id": "taiwan"
+        },
+        {
+          "id": "oita-airport",
+          "transport": "flight"
+        }
       ]
     },
     {
@@ -208,7 +254,11 @@
       "day": 5,
       "title": "佐賀 ✈ 台北",
       "stops": [
-        "saga-airport"
+        "saga-airport",
+        {
+          "id": "taiwan",
+          "transport": "flight"
+        }
       ]
     }
   ],
@@ -217,7 +267,13 @@
       "day": 1,
       "title": "台北 ✈ 大分 → 別府溫泉區",
       "stops": [
-        "oita-airport",
+        {
+          "id": "taiwan"
+        },
+        {
+          "id": "oita-airport",
+          "transport": "flight"
+        },
         "beppu"
       ]
     },
@@ -253,7 +309,11 @@
       "day": 5,
       "title": "佐賀 ✈ 台北",
       "stops": [
-        "saga-airport"
+        "saga-airport",
+        {
+          "id": "taiwan",
+          "transport": "flight"
+        }
       ]
     }
   ],
@@ -262,7 +322,13 @@
       "day": 1,
       "title": "桃園 ✈ 關西",
       "stops": [
-        "kix"
+        {
+          "id": "taiwan"
+        },
+        {
+          "id": "kix",
+          "transport": "flight"
+        }
       ]
     },
     {
@@ -300,7 +366,11 @@
         "arima-onsen",
         "mosaic",
         "rinku-outlet",
-        "kix"
+        "kix",
+        {
+          "id": "taiwan",
+          "transport": "flight"
+        }
       ]
     }
   ],
@@ -309,7 +379,13 @@
       "day": 1,
       "title": "桃園 ✈ 神戶或關西",
       "stops": [
-        "kix"
+        {
+          "id": "taiwan"
+        },
+        {
+          "id": "kix",
+          "transport": "flight"
+        }
       ]
     },
     {
@@ -342,7 +418,11 @@
       "stops": [
         "marine-pia",
         "suma-aqualife",
-        "kix"
+        "kix",
+        {
+          "id": "taiwan",
+          "transport": "flight"
+        }
       ]
     }
   ],
@@ -351,7 +431,13 @@
       "day": 1,
       "title": "高雄 ✈ 關西",
       "stops": [
-        "kix"
+        {
+          "id": "khh"
+        },
+        {
+          "id": "kix",
+          "transport": "flight"
+        }
       ]
     },
     {
@@ -391,7 +477,11 @@
         "umeda-sky",
         "osaka-castle",
         "rinku-outlet",
-        "kix"
+        "kix",
+        {
+          "id": "khh",
+          "transport": "flight"
+        }
       ]
     }
   ],
@@ -400,7 +490,13 @@
       "day": 1,
       "title": "桃園 ✈ 關西或神戶",
       "stops": [
-        "kix"
+        {
+          "id": "taiwan"
+        },
+        {
+          "id": "kix",
+          "transport": "flight"
+        }
       ]
     },
     {
@@ -442,7 +538,11 @@
       "stops": [
         "marine-pia",
         "suma-aqualife",
-        "kix"
+        "kix",
+        {
+          "id": "taiwan",
+          "transport": "flight"
+        }
       ]
     }
   ]

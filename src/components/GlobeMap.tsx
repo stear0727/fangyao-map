@@ -24,7 +24,8 @@ import {
   type MapInks,
 } from "@/config/map";
 import { playArrive, playTakeoff } from "@/lib/ambience";
-import type { Destination, LngLat } from "@/lib/data";
+import type { Destination, LngLat, Transport } from "@/lib/data";
+import { Vehicle, VEHICLE_FADE_MS, busPath } from "./vehicle";
 
 setWorkerUrl(new URL("maplibre-gl/dist/maplibre-gl-worker.mjs", import.meta.url).toString());
 
@@ -46,7 +47,18 @@ export type Pin = {
 /** 鏡頭要看哪裡；key 改變時才移動 */
 export type ViewIntent =
   | { kind: "home"; key: string }
-  | { kind: "point"; key: string; center: LngLat; zoom: number; pitch: number; bearing: number }
+  | {
+      kind: "point";
+      key: string;
+      center: LngLat;
+      zoom: number;
+      pitch: number;
+      bearing: number;
+      /** 帶我走一遍：從哪裡、搭什麼到這一站 */
+      leg?: { from: LngLat; transport: Transport };
+      /** 帶我走一遍：下一段搭什麼（到站後先把那台車／飛機準備好） */
+      next?: Transport;
+    }
   | { kind: "fit"; key: string; points: LngLat[]; maxZoom: number; pitch: number; bearing: number; orbit?: boolean };
 
 export type RouteLine = { color: string; coords: LngLat[] };
@@ -67,6 +79,12 @@ type Props = {
   onSelectDest: (slug: string) => void;
   onSelectPin: (id: string) => void;
   onGrid: (refs: GridRefs) => void;
+  /** 鏡頭降落（到站）時通知，參數是 view.key */
+  onArrive?: (key: string) => void;
+  /** 交通工具移動中（飛機或遊覽車）；到站時給 null */
+  onTransit?: (kind: Transport | null) => void;
+  /** 數字改變時略過目前的移動動畫，直接到站 */
+  skip?: number;
   onUnsupported: () => void;
 };
 
@@ -77,10 +95,6 @@ function bearingBetween([lng1, lat1]: LngLat, [lng2, lat2]: LngLat) {
   const x = Math.cos(lat1 * r) * Math.sin(lat2 * r) - Math.sin(lat1 * r) * Math.cos(lat2 * r) * Math.cos((lng2 - lng1) * r);
   return Math.atan2(y, x) / r;
 }
-
-// 機頭朝上（北）的飛機剪影
-const PLANE_SVG =
-  '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>';
 
 /** 把印刷色套到 liberty 樣式上；白天與夜景共用同一套規則，只換顏色。 */
 function applyInks(map: MLMap, inks: MapInks) {
@@ -139,6 +153,9 @@ export default function GlobeMap({
   onSelectDest,
   onSelectPin,
   onGrid,
+  onArrive,
+  onTransit,
+  skip,
   onUnsupported,
 }: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -146,16 +163,18 @@ export default function GlobeMap({
   const destMarkers = useRef(new Map<string, Marker>());
   const spotMarkers = useRef(new Map<string, Marker>());
   const orbiting = useRef(false);
-  const planeRef = useRef<Marker | null>(null);
+  const vehicleRef = useRef<Vehicle | null>(null);
+  /** 移動中時可呼叫：略過動畫直接到站 */
+  const skipRef = useRef<(() => void) | null>(null);
   /** 景點避讓排版：在地圖建立時只註冊一次事件，內容隨狀態更新 */
   const layoutRef = useRef<() => void>(() => {});
   const [ready, setReady] = useState(false);
   const [size, setSize] = useState({ w: 0, h: 0 });
 
   // 讓事件處理器永遠拿到最新的 callback
-  const cb = useRef({ onSelectDest, onSelectPin, onGrid });
+  const cb = useRef({ onSelectDest, onSelectPin, onGrid, onArrive, onTransit });
   useEffect(() => {
-    cb.current = { onSelectDest, onSelectPin, onGrid };
+    cb.current = { onSelectDest, onSelectPin, onGrid, onArrive, onTransit };
   });
 
   // ---- 建立地圖 ----
@@ -518,85 +537,197 @@ export default function GlobeMap({
       target = { ...HOME_VIEW };
     }
 
+    const leg = view.kind === "point" ? view.leg : undefined;
+    const next = view.kind === "point" ? view.next : undefined;
+    const vehicle = (vehicleRef.current ??= new Vehicle());
+    const src = map.getSource("flight") as GeoJSONSource | undefined;
+    const c0 = map.getCenter();
+    const start: LngLat = [c0.lng, c0.lat];
+    const dist = (a: LngLat, b: LngLat) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+    const far = dist(start, target.center) > 0.3;
+    // 帶我走一遍照資料的交通工具；一般瀏覽時距離遠才出現飛機
+    const kind: Transport | null = leg ? leg.transport : src && far ? "flight" : null;
+
     if (reducedMotion()) {
       map.jumpTo(target);
+      vehicle.remove();
+      cb.current.onTransit?.(null);
+      cb.current.onArrive?.(view.key);
       return;
     }
 
-    // 距離遠時先畫出航線，再起飛
-    const from = map.getCenter();
-    const src = map.getSource("flight") as GeoJSONSource | undefined;
-    const far = Math.hypot(from.lng - target.center[0], from.lat - target.center[1]) > 0.3;
-    if (src && far) {
+    // 路徑：飛機走直線航道（本體抬高形成弧線），遊覽車沿微彎的示意路線
+    // 同一台車已經停在附近就從停車點出發，不要先跳回站點
+    const parked = kind === "bus" && vehicle.visible && vehicle.kind === kind && vehicle.at;
+    const pathFrom = parked && leg && dist(parked, leg.from) < 0.05 ? parked : (leg?.from ?? start);
+    const along = kind === "bus" ? busPath(pathFrom, target.center) : (t: number): LngLat => [
+      pathFrom[0] + (target.center[0] - pathFrom[0]) * t,
+      pathFrom[1] + (target.center[1] - pathFrom[1]) * t,
+    ];
+    if (src && kind) {
       src.setData({
         type: "Feature",
         properties: {},
-        geometry: { type: "LineString", coordinates: [[from.lng, from.lat], target.center] },
+        geometry: { type: "LineString", coordinates: Array.from({ length: 33 }, (_, i) => along(i / 32)) },
       });
     }
+    const headingAt = (t: number) => bearingBetween(along(Math.min(t, 0.97)), along(Math.min(t + 0.03, 1)));
+    let lastBearing = headingAt(0);
 
-    // 飛機：先停在起點，起飛後跟著鏡頭中心沿航線前進，機頭永遠朝向目的地
-    let plane = planeRef.current;
-    const showPlane = !!src && far;
-    const onFlyMove = () => {
-      if (!plane) return;
-      const c = map.getCenter();
-      const here: LngLat = [c.lng, c.lat];
-      plane.setLngLat(here);
-      if (Math.hypot(here[0] - target.center[0], here[1] - target.center[1]) > 0.02) {
-        plane.setRotation(bearingBetween(here, target.center));
-      }
-    };
-    const hidePlane = () => {
-      map.off("move", onFlyMove);
-      // MapLibre 會自己改標記的 opacity（地球背面遮擋），所以直接從地圖移除
-      plane?.remove();
-    };
-    if (showPlane) {
-      if (!plane) {
-        const el = document.createElement("div");
-        el.className = "flight-plane";
-        el.innerHTML = PLANE_SVG;
-        plane = new Marker({ element: el, rotationAlignment: "map", pitchAlignment: "viewport" });
-        planeRef.current = plane;
-      }
-      plane.setLngLat([from.lng, from.lat]).setRotation(bearingBetween([from.lng, from.lat], target.center)).addTo(map);
+    if (kind) {
+      // 同一台車／飛機已經停在這裡就直接出發，否則先淡入
+      if (vehicle.visible && vehicle.kind === kind) vehicle.place(pathFrom, lastBearing, 0, kind === "flight" ? 0.8 : 1);
+      else vehicle.show(map, kind, pathFrom, lastBearing);
+    } else if (vehicle.visible && !next) {
+      vehicle.hide();
     }
 
+    const duration = leg ? (kind === "flight" ? 5600 : 4200) : view.kind === "point" ? 2600 : 3600;
+    let takeoffAt = 0;
+    // 遊覽車停在站點標記前約 48 像素（以到站時的縮放換算成公尺），不要蓋住站號
+    const metersPerPx = (40075016.686 * Math.cos((target.center[1] * Math.PI) / 180)) / (512 * 2 ** target.zoom);
+    const meters = (a: LngLat, b: LngLat) =>
+      Math.hypot((a[0] - b[0]) * 111320 * Math.cos((a[1] * Math.PI) / 180), (a[1] - b[1]) * 110540);
+    let busStopT = 1;
+    if (kind === "bus") {
+      let lo = 0;
+      let hi = 1;
+      for (let i = 0; i < 24; i++) {
+        const mid = (lo + hi) / 2;
+        if (meters(along(mid), target.center) > 48 * metersPerPx) lo = mid;
+        else hi = mid;
+      }
+      busStopT = lo;
+    }
+    // 飛機：位置就是鏡頭中心（跟 flyTo 同步）
+    const onMove = () => {
+      const c = map.getCenter();
+      const here: LngLat = [c.lng, c.lat];
+      // 起飛放大、巡航最高、降落縮小；影子留在地面。高度照時間走：鏡頭拉遠時爬升、拉近時降落
+      const tt = Math.min(1, Math.max(0, (performance.now() - takeoffAt) / duration));
+      const air = Math.sin(Math.PI * Math.min(1, tt * 1.15));
+      if (dist(here, target.center) > 0.02) lastBearing = bearingBetween(here, target.center);
+      vehicle.place(here, lastBearing, air * 48, 0.8 + air * 0.55);
+    };
+
+    // 遊覽車：鏡頭自己沿示意路線跟車（拉遠 → 跟著開 → 拉近），車永遠在畫面中央、車頭跟著彎道轉
+    let raf = 0;
+    const ease = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2);
+    const lerp = (a: number, b: number, x: number) => a + (b - a) * x;
+    const drive = () => {
+      const z0 = map.getZoom();
+      const p0 = map.getPitch();
+      const b0 = map.getBearing();
+      const pts = [pathFrom, along(0.5), target.center];
+      const lngs = pts.map((p) => p[0]);
+      const lats = pts.map((p) => p[1]);
+      const fit = map.cameraForBounds(
+        [
+          [Math.min(...lngs), Math.min(...lats)],
+          [Math.max(...lngs), Math.max(...lats)],
+        ],
+        { padding: 70 },
+      );
+      const zMid = Math.min(z0, target.zoom, (fit?.zoom ?? z0) + 0.4);
+      const t0 = performance.now();
+      const frame = () => {
+        const tt = Math.min(1, (performance.now() - t0) / duration);
+        const k = ease(tt);
+        const z = tt < 0.5 ? lerp(z0, zMid, ease(tt * 2)) : lerp(zMid, target.zoom, ease(tt * 2 - 1));
+        map.jumpTo({ center: along(k), zoom: z, pitch: lerp(p0, target.pitch, k), bearing: lerp(b0, target.bearing, k) });
+        if (k < 0.985) lastBearing = headingAt(k);
+        vehicle.place(along(Math.min(k, busStopT)), lastBearing, 0, 1);
+        if (tt < 1) raf = requestAnimationFrame(frame);
+        else land();
+      };
+      raf = requestAnimationFrame(frame);
+    };
+
     let offLand = () => {};
+    let landed = false;
+    let arriveTimer = 0;
+    let handoverTimer = 0;
+    const land = () => {
+      if (landed) return;
+      landed = true;
+      skipRef.current = null;
+      map.off("move", onMove);
+      offLand();
+      src?.setData({ type: "FeatureCollection", features: [] });
+      const tc = map.project(target.center);
+      // 換車時（例如下飛機上遊覽車）新的車停在站點標記右下方
+      const besideC = map.unproject([tc.x + 34, tc.y + 24]);
+      const beside: LngLat = [besideC.lng, besideC.lat];
+      if (kind) vehicle.place(kind === "bus" ? along(busStopT) : target.center, lastBearing, 0, kind === "flight" ? 0.8 : 1);
+      cb.current.onTransit?.(null);
+      if (view.kind !== "home") playArrive();
+
+      // 換交通工具：抵達機場時飛機淡出、遊覽車開出；回程時相反
+      if (kind && next !== kind) {
+        vehicle.hide();
+        if (next) handoverTimer = window.setTimeout(() => vehicle.show(map, next, beside, lastBearing), VEHICLE_FADE_MS);
+      } else if (!kind && next) {
+        vehicle.show(map, next, beside, lastBearing);
+      }
+      // 遊覽車到站停一下，再跳出照片卡
+      const pause = kind === "bus" ? 700 : kind ? VEHICLE_FADE_MS : 0;
+      arriveTimer = window.setTimeout(() => cb.current.onArrive?.(view.key), pause);
+      if (orbitAfter) {
+        orbiting.current = true;
+        map.easeTo({ bearing: map.getBearing() + 24, duration: 14000, easing: (t) => t });
+      }
+    };
+
     const timer = window.setTimeout(
       () => {
-        if (showPlane) {
-          map.on("move", onFlyMove);
+        if (kind) cb.current.onTransit?.(kind);
+        if (kind === "bus") {
+          drive();
+          return;
+        }
+        if (kind === "flight") {
+          map.on("move", onMove);
           playTakeoff();
         }
         // 只認這次飛行自己的 moveend；打斷環繞時 MapLibre 也會發 moveend，不能當成降落
         const flight = Symbol("flight");
         const onLand = (e: object) => {
-          if ((e as { flight?: symbol }).flight !== flight) return;
-          map.off("moveend", onLand);
-          hidePlane();
-          if (view.kind !== "home") playArrive();
-          src?.setData({ type: "FeatureCollection", features: [] });
-          if (orbitAfter) {
-            orbiting.current = true;
-            map.easeTo({ bearing: map.getBearing() + 24, duration: 14000, easing: (t) => t });
-          }
+          if ((e as { flight?: symbol }).flight === flight) land();
         };
         map.on("moveend", onLand);
-        map.flyTo({ ...target, duration: view.kind === "point" ? 2600 : 3600, curve: 1.5, essential: true }, { flight });
         offLand = () => map.off("moveend", onLand);
+        takeoffAt = performance.now();
+        map.flyTo({ ...target, duration, curve: 1.5, essential: true }, { flight });
       },
-      src && far ? 500 : 0,
+      kind ? 500 : 0,
     );
+    skipRef.current = () => {
+      window.clearTimeout(timer);
+      cancelAnimationFrame(raf);
+      offLand();
+      map.stop();
+      map.jumpTo(target);
+      land();
+    };
     return () => {
       window.clearTimeout(timer);
+      cancelAnimationFrame(raf);
+      window.clearTimeout(arriveTimer);
+      window.clearTimeout(handoverTimer);
       offLand();
-      hidePlane();
+      map.off("move", onMove);
+      skipRef.current = null;
     };
     // view.key 代表鏡頭意圖；只有它改變才移動
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [view.key, ready]);
+
+  // ---- 略過移動動畫 ----
+  useEffect(() => {
+    if (skip) skipRef.current?.();
+  }, [skip]);
+
+  useEffect(() => () => vehicleRef.current?.remove(), []);
 
   // ---- 格線座標（像摺頁地圖的 A-1、B-2） ----
   const cell = size.w ? size.w / COLS : 0;

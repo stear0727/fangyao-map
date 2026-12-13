@@ -1,4 +1,4 @@
-import { ExternalLink, Eye } from "lucide-react";
+import { ExternalLink, Telescope } from "lucide-react";
 import { streetViewLink } from "@/lib/data";
 import type { StreetViewTarget } from "./StreetViewDialog";
 
@@ -20,14 +20,14 @@ export default function StreetViewButton({
   if (target.streetViewEmbedUrl) {
     return (
       <button type="button" onClick={() => onOpen(target)} className={cls}>
-        <Eye aria-hidden size={20} strokeWidth={2.25} />
+        <Telescope aria-hidden size={20} strokeWidth={2.25} />
         {label}
       </button>
     );
   }
   return (
     <a href={streetViewLink(target.lngLat)} target="_blank" rel="noopener noreferrer" className={cls}>
-      <Eye aria-hidden size={20} strokeWidth={2.25} />
+      <Telescope aria-hidden size={20} strokeWidth={2.25} />
       {label}
       <ExternalLink aria-hidden size={16} strokeWidth={2.5} />
       <span className="sr-only">（在 Google 地圖新分頁開啟）</span>

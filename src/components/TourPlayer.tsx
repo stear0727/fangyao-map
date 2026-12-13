@@ -1,8 +1,9 @@
 "use client";
 
-import { Eye, FastForward, Pause, Play, SkipBack, SkipForward, X } from "lucide-react";
+import { Telescope, FastForward, Pause, Play, SkipBack, SkipForward, X } from "lucide-react";
 import type { RouteDay, Stop, Transport } from "@/lib/data";
 import { VEHICLE_LABEL, VEHICLE_SVG } from "./vehicle";
+import FlapText from "./FlapText";
 
 /** 「帶我走一遍」播放列：浮在地圖上方，顯示目前第幾天第幾站，可暫停、上一站、下一站、結束；移動中可略過動畫。 */
 export default function TourPlayer({
@@ -78,7 +79,7 @@ export default function TourPlayer({
           <span className="font-figure block text-[12px] leading-none text-white/65">
             {transit ? `搭${VEHICLE_LABEL[transit]}前往` : `第 ${day.day} 天・${where}`}
           </span>
-          <span className="line-clamp-2 block text-[15px] font-bold leading-tight sm:text-[16px]">{stop.name}</span>
+          <FlapText text={stop.name} className="line-clamp-2 block text-[15px] font-bold leading-tight sm:text-[16px]" />
         </p>
         {transit ? (
           <button
@@ -92,7 +93,7 @@ export default function TourPlayer({
         ) : (
           !stop.home && (
             <button type="button" onClick={onStreetView} className={`${btn} hidden sm:grid`} aria-label={`看${stop.name}街景`}>
-              <Eye aria-hidden size={19} strokeWidth={2.25} />
+              <Telescope aria-hidden size={19} strokeWidth={2.25} />
             </button>
           )
         )}

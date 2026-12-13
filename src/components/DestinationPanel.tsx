@@ -8,6 +8,7 @@ import TourCard from "./TourCard";
 import StreetViewButton from "./StreetViewButton";
 import type { StreetViewTarget } from "./StreetViewDialog";
 import Colophon from "./Colophon";
+import DestSketch from "./Sketches";
 
 function useLocalTime(timeZone: string) {
   const [time, setTime] = useState<string | null>(null);
@@ -68,7 +69,12 @@ export default function DestinationPanel({
         <p className="font-display text-[15px] lg:text-[17px]">方耀旅行社</p>
       </div>
 
-      <header className="mt-2">
+      <header className="relative mt-2">
+        <DestSketch
+          slug={dest.slug}
+          color={dest.color}
+          className="sketch--draw pointer-events-none absolute -top-1 right-0 size-24 lg:size-32"
+        />
         <h1 className="font-display text-[48px] leading-none lg:text-[72px]">{dest.name}</h1>
         <p className="mt-2 text-[15px] text-ink-mute">
           {dest.nameJa}・{dest.romaji}

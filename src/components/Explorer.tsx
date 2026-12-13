@@ -25,6 +25,9 @@ import SeasonFx from "./SeasonFx";
 import AmbienceControls from "./AmbienceControls";
 import PhotoCard from "./PhotoCard";
 import { photosOf, preloadPhoto } from "@/lib/photos";
+import { CloudPass, CloudShadows, FoldTransition } from "./MapFx";
+import LuggageTag from "./LuggageTag";
+import DestinationWheel from "./DestinationWheel";
 import { loadPrefs, savePrefs, seasonFor, setSoundEnabled, type AmbiencePrefs } from "@/lib/ambience";
 
 const GlobeMap = dynamic(() => import("./GlobeMap"), {
@@ -56,6 +59,12 @@ export default function Explorer() {
   /** 移動中的交通工具；略過按鈕每按一次加一 */
   const [transit, setTransit] = useState<Transport | null>(null);
   const [skip, setSkip] = useState(0);
+  /** 走完全程的行程：顯示行李牌卡片 */
+  const [finishedTour, setFinishedTour] = useState<string | null>(null);
+  /** 轉盤選目的地 */
+  const [wheelOpen, setWheelOpen] = useState(false);
+  /** 換目的地時播一次摺頁轉場 */
+  const [foldKey, setFoldKey] = useState(0);
   const [streetView, setStreetView] = useState<StreetViewTarget | null>(null);
   /** 「帶我走一遍」：off 沒在導覽；playing 自動前進；paused 停在目前這站 */
   const [walk, setWalk] = useState<"off" | "playing" | "paused">("off");
@@ -146,7 +155,11 @@ export default function Explorer() {
   }, []);
 
   const selectDest = useCallback((slug: string | null) => {
-    setDestSlug(slug);
+    setDestSlug((cur) => {
+      if (cur !== slug) setFoldKey((k) => k + 1);
+      return slug;
+    });
+    setFinishedTour(null);
     setSpotId(null);
     setTourId(null);
     setFocusDay(null);
@@ -158,6 +171,7 @@ export default function Explorer() {
 
   const openTour = useCallback((id: string) => {
     setTourId(id);
+    setFinishedTour(null);
     setFocusDay(null);
     setFocusSeq(null);
     setWalk("off");
@@ -167,16 +181,13 @@ export default function Explorer() {
 
   const closeTour = useCallback(() => {
     setTourId(null);
+    setFinishedTour(null);
     setFocusDay(null);
     setFocusSeq(null);
     setWalk("off");
     setGrid({});
   }, []);
 
-  const randomFly = useCallback(() => {
-    const pool = destinations.filter((d) => d.slug !== destSlug);
-    selectDest(pool[Math.floor(Math.random() * pool.length)].slug);
-  }, [destSlug, selectDest]);
 
   const onUnsupported = useCallback(() => setUnsupported(true), []);
 
@@ -211,6 +222,7 @@ export default function Explorer() {
 
   const startWalk = useCallback(() => {
     if (!walkStops.length) return;
+    setFinishedTour(null);
     setWalk("playing");
     setPrevSeq(null);
     goToStop(walkStops[0].seq);
@@ -222,6 +234,16 @@ export default function Explorer() {
     setFocusSeq(null);
     setFocusDay(null);
   }, []);
+
+  /** 這一站看完了：前往下一站，最後一站就收尾並掛上行李牌 */
+  const advance = useCallback(() => {
+    if (focusSeq == null) return;
+    const last = walkStops[walkStops.length - 1]?.seq ?? 0;
+    if (focusSeq >= last) {
+      stopWalk();
+      setFinishedTour(tourId);
+    } else goToStop(focusSeq + 1);
+  }, [focusSeq, walkStops, stopWalk, goToStop, tourId]);
 
   const openStreetView = useCallback(
     (t: StreetViewTarget) => {
@@ -256,16 +278,25 @@ export default function Explorer() {
     }));
   }, [route, destSpots, dest]);
 
+  /** 帶我走一遍：已經走到第幾站（到站才算）；沒在導覽時是 null */
+  const walkedSeq = walk === "off" ? null : (arrivedKey === `stop-${tourId}-${focusSeq}` ? focusSeq : prevSeq) ?? -1;
+
   const lines: RouteLine[] = useMemo(() => {
     if (!route) return EMPTY_LINES;
-    // 每天一段，並從前一天的最後一站接上，路線不中斷
+    // 每天一段，並從前一天的最後一站接上，路線不中斷；導覽中只畫已經走過的部分（邊走邊畫）
     let prev: LngLat | null = null;
     return route.map((d) => {
-      const coords = [...(prev ? [prev] : []), ...d.stops.map((s) => s.lngLat)];
-      if (d.stops.length) prev = d.stops[d.stops.length - 1].lngLat;
+      const stops = walkedSeq == null ? d.stops : d.stops.filter((s) => s.seq <= walkedSeq);
+      const coords = [...(prev ? [prev] : []), ...stops.map((s) => s.lngLat)];
+      if (stops.length) prev = stops[stops.length - 1].lngLat;
       return { color: d.color, coords };
     });
-  }, [route]);
+  }, [route, walkedSeq]);
+
+  const flaggedIds = useMemo(
+    () => (walkedSeq == null ? [] : routeStops.filter((s) => s.seq <= walkedSeq).map((s) => `stop:${s.seq}`)),
+    [routeStops, walkedSeq],
+  );
 
   const view: ViewIntent = useMemo(() => {
     if (route) {
@@ -282,6 +313,7 @@ export default function Explorer() {
           ...(focusStop.home ? { zoom: 8.5, pitch: 25, bearing: 0 } : { zoom: 15.6, pitch: 58, bearing: -15 }),
           leg: prev ? { from: prev.lngLat, transport: legTransport(prev, focusStop) } : undefined,
           next: after ? legTransport(focusStop, after) : undefined,
+          orbit: walking && !focusStop.home,
         };
       }
       const day = focusDay ? route.find((d) => d.day === focusDay) : null;
@@ -333,17 +365,13 @@ export default function Explorer() {
     return null;
   })();
 
-  // 帶我走一遍：到站後停留（有照片 6 秒、沒照片 3.5 秒）再飛下一站；萬一沒收到到站訊號，10 秒後也會前進
+  // 帶我走一遍：有照片卡時由照片卡輪播完再前往下一站；沒有照片（或關掉了）停 3.5 秒；萬一沒收到到站訊號，14 秒後也會前進
+  const cardShown = !!card;
   useEffect(() => {
-    if (walk !== "playing" || focusSeq == null) return;
-    const delay = arrived ? (cardPhotos.length ? 6000 : 3500) : 14000;
-    const last = walkStops[walkStops.length - 1]?.seq ?? 0;
-    const timer = window.setTimeout(() => {
-      if (focusSeq >= last) stopWalk();
-      else goToStop(focusSeq + 1);
-    }, delay);
+    if (walk !== "playing" || focusSeq == null || cardShown) return;
+    const timer = window.setTimeout(advance, arrived ? 3500 : 14000);
     return () => window.clearTimeout(timer);
-  }, [walk, focusSeq, arrived, cardPhotos.length, walkStops, goToStop, stopWalk]);
+  }, [walk, focusSeq, arrived, cardShown, advance]);
 
   // 導覽中先載入下一站的照片
   useEffect(() => {
@@ -373,6 +401,7 @@ export default function Explorer() {
             hideDestinations={!!route}
             pins={pins}
             activePinId={activePinId}
+            flaggedIds={flaggedIds}
             lines={lines}
             view={view}
             night={night}
@@ -385,7 +414,10 @@ export default function Explorer() {
             skip={skip}
             onUnsupported={onUnsupported}
           />
+          <CloudShadows on={prefs.fx} />
           <SeasonFx season={prefs.fx ? season : null} />
+          <CloudPass active={transit === "flight"} />
+          {foldKey > 0 && <FoldTransition key={foldKey} />}
           <AmbienceControls prefs={prefs} season={season} onChange={changePrefs} />
           {card && (
             <PhotoCard
@@ -398,6 +430,18 @@ export default function Explorer() {
               note={card.target.note}
               onStreetView={() => openStreetView(card.target)}
               onClose={() => setClosedKey(view.key)}
+              autoplay={walk === "playing"}
+              onDone={advance}
+            />
+          )}
+          {finishedTour && tour && finishedTour === tour.id && (
+            <LuggageTag
+              tour={tour}
+              stops={routeStops.length}
+              from={walkStops[0]?.home ? walkStops[0].name : null}
+              color={route?.[0]?.color ?? "#e4007f"}
+              onReplay={startWalk}
+              onClose={() => setFinishedTour(null)}
             />
           )}
           <IndexTabs active={destSlug} onSelect={selectDest} />
@@ -490,11 +534,20 @@ export default function Explorer() {
             onOpenRoute={openTour}
           />
         ) : (
-          <HomePanel onSelect={selectDest} onRandom={randomFly} />
+          <HomePanel onSelect={selectDest} onRandom={() => setWheelOpen(true)} />
         )}
       </aside>
 
       <StreetViewDialog target={streetView} onClose={() => setStreetView(null)} />
+      <DestinationWheel
+        open={wheelOpen}
+        destinations={destinations}
+        onPick={(slug) => {
+          setWheelOpen(false);
+          selectDest(slug);
+        }}
+        onClose={() => setWheelOpen(false)}
+      />
     </main>
   );
 }

@@ -1,14 +1,19 @@
 "use client";
 
-import { ChevronLeft, ChevronRight, Eye, X } from "lucide-react";
-import { useRef, useState } from "react";
+import { ChevronLeft, ChevronRight, Telescope, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import type { Photo } from "@/lib/photos";
 
 /**
  * 到站照片卡：鏡頭降落後從地圖下方滑出一張大照片、第幾天和一句介紹。
  * 電腦：地圖左下直式卡；手機：地圖底部橫式卡（不擋右側按鈕）。
  * 署名（作者／授權）依授權必須顯示，不可移除。
+ * 帶我走一遍時自動輪播，最後一張播完才通知前往下一站。
  */
+
+/** 自動輪播時每張照片停留的時間 */
+export const SLIDE_MS = 2800;
+
 export default function PhotoCard({
   photos,
   badge,
@@ -18,6 +23,8 @@ export default function PhotoCard({
   note,
   onStreetView,
   onClose,
+  autoplay = false,
+  onDone,
 }: {
   photos: Photo[];
   /** 例如「D2・第 3 站」或景點編號 */
@@ -28,9 +35,28 @@ export default function PhotoCard({
   note?: string;
   onStreetView: () => void;
   onClose: () => void;
+  /** 自動輪播（帶我走一遍播放中）；暫停時停在目前這張 */
+  autoplay?: boolean;
+  /** 自動輪播把每張都播完 */
+  onDone?: () => void;
 }) {
   const [i, setI] = useState(0);
   const touchX = useRef<number | null>(null);
+  const done = useRef(onDone);
+  useEffect(() => {
+    done.current = onDone;
+  });
+
+  // 自動輪播：每張停一下，最後一張播完就通知；手動換張時從那張重新計時
+  useEffect(() => {
+    if (!autoplay || !photos.length) return;
+    const t = window.setTimeout(() => {
+      if (i >= photos.length - 1) done.current?.();
+      else setI(i + 1);
+    }, SLIDE_MS);
+    return () => window.clearTimeout(t);
+  }, [autoplay, i, photos.length]);
+
   const p = photos[Math.min(i, photos.length - 1)];
   if (!p) return null;
   const many = photos.length > 1;
@@ -67,6 +93,20 @@ export default function PhotoCard({
         >
           {badge}
         </span>
+        {/* 進度條：每張一格，輪播時目前這格慢慢填滿 */}
+        {(many || autoplay) && (
+          <span aria-hidden className="absolute inset-x-2 bottom-1.5 flex gap-1">
+            {photos.map((_, k) => (
+              <span key={k} className="h-1 flex-1 overflow-hidden rounded-full bg-white/45">
+                <span
+                  key={k === i ? `on-${i}` : "off"}
+                  className={`block h-full bg-white ${k < i ? "w-full" : k === i && autoplay ? "photo-card__fill" : k === i ? "w-full" : "w-0"}`}
+                  style={k === i && autoplay ? { animationDuration: `${SLIDE_MS}ms` } : undefined}
+                />
+              </span>
+            ))}
+          </span>
+        )}
         {many && (
           <>
             <button
@@ -85,11 +125,6 @@ export default function PhotoCard({
             >
               <ChevronRight aria-hidden size={18} strokeWidth={2.5} />
             </button>
-            <span aria-hidden className="absolute bottom-1.5 left-1/2 flex -translate-x-1/2 gap-1">
-              {photos.map((_, k) => (
-                <span key={k} className={`size-1.5 rounded-full ${k === i ? "bg-white" : "bg-white/50"}`} />
-              ))}
-            </span>
           </>
         )}
       </div>
@@ -113,7 +148,7 @@ export default function PhotoCard({
             onClick={onStreetView}
             className="inline-flex h-9 items-center gap-1.5 rounded-lg border-2 border-ink px-2.5 text-[13px] font-bold hover:bg-land lg:h-10 lg:text-[14px]"
           >
-            <Eye aria-hidden size={16} strokeWidth={2.25} />
+            <Telescope aria-hidden size={16} strokeWidth={2.25} />
             看街景
           </button>
         </div>

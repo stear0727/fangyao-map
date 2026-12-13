@@ -3,6 +3,7 @@
 import { Shuffle } from "lucide-react";
 import { destinations, formatPrice, minPrice, toursOf } from "@/lib/data";
 import Colophon from "./Colophon";
+import DestSketch from "./Sketches";
 
 export default function HomePanel({
   onSelect,
@@ -64,6 +65,10 @@ export default function HomePanel({
                     {d.nameJa}・{d.romaji}
                   </span>
                 </span>
+                <DestSketch
+                  slug={d.slug}
+                  className="size-12 shrink-0 transition-transform duration-300 ease-out-expo group-hover:-rotate-6 lg:size-14"
+                />
                 <span className="text-right">
                   <span className="block text-[15px] font-bold">{count} 款行程</span>
                   {min != null && (

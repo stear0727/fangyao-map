@@ -58,6 +58,8 @@ export type ViewIntent =
       leg?: { from: LngLat; transport: Transport };
       /** 帶我走一遍：下一段搭什麼（到站後先把那台車／飛機準備好） */
       next?: Transport;
+      /** 到站後鏡頭慢慢環繞 */
+      orbit?: boolean;
     }
   | { kind: "fit"; key: string; points: LngLat[]; maxZoom: number; pitch: number; bearing: number; orbit?: boolean };
 
@@ -70,6 +72,8 @@ type Props = {
   hideDestinations: boolean;
   pins: Pin[];
   activePinId: string | null;
+  /** 已經走過的站：插上小旗子 */
+  flaggedIds?: string[];
   lines: RouteLine[];
   view: ViewIntent;
   /** 夜景色調（神戶港、道頓堀等夜景站） */
@@ -146,6 +150,7 @@ export default function GlobeMap({
   hideDestinations,
   pins,
   activePinId,
+  flaggedIds,
   lines,
   view,
   night,
@@ -271,6 +276,44 @@ export default function GlobeMap({
         },
         firstRoad,
       );
+
+      // 海面：像印刷地圖的細波紋（同一個水域圖層再疊一層花紋）
+      const layers = map.getStyle().layers;
+      const wi = layers.findIndex((l) => l.id === "water");
+      const water = layers[wi] as { source?: string; "source-layer"?: string; filter?: unknown } | undefined;
+      if (water?.source && !map.hasImage("waves")) {
+        const c = document.createElement("canvas");
+        c.width = 48;
+        c.height = 24;
+        const g = c.getContext("2d");
+        if (g) {
+          g.strokeStyle = "rgba(0, 72, 140, 0.55)";
+          g.lineWidth = 1.3;
+          g.lineCap = "round";
+          // 兩排錯開的小浪
+          for (const [x, y] of [
+            [4, 8],
+            [28, 20],
+          ]) {
+            g.beginPath();
+            g.arc(x + 4, y, 4, Math.PI * 1.1, Math.PI * 1.9);
+            g.arc(x + 11, y, 4, Math.PI * 1.1, Math.PI * 1.9);
+            g.stroke();
+          }
+          map.addImage("waves", g.getImageData(0, 0, c.width, c.height), { pixelRatio: 2 });
+          map.addLayer(
+            {
+              id: "water-waves",
+              type: "fill",
+              source: water.source,
+              ...(water["source-layer"] ? { "source-layer": water["source-layer"] } : {}),
+              ...(water.filter ? { filter: water.filter as never } : {}),
+              paint: { "fill-pattern": "waves", "fill-opacity": ["interpolate", ["linear"], ["zoom"], 2, 0.55, 12, 0.25] },
+            },
+            layers[wi + 1]?.id,
+          );
+        }
+      }
 
       applyInks(map, MAP_INKS);
 
@@ -399,7 +442,7 @@ export default function GlobeMap({
       btn.type = "button";
       btn.className = "spot-pin";
       // 引線與真實位置的小點：被錯開時才看得到
-      btn.innerHTML = `<span class="spot-pin__leader" aria-hidden="true"></span><span class="spot-pin__anchor" aria-hidden="true"></span><span class="spot-pin__num">${pin.label}</span>`;
+      btn.innerHTML = `<span class="spot-pin__leader" aria-hidden="true"></span><span class="spot-pin__anchor" aria-hidden="true"></span><span class="spot-pin__num">${pin.label}</span><span class="spot-pin__flag" aria-hidden="true"></span>`;
       btn.style.setProperty("--pin", pin.color);
       btn.style.setProperty("--pin-ink", pin.onColor);
       btn.setAttribute("aria-label", pin.title);
@@ -418,8 +461,9 @@ export default function GlobeMap({
       el.dataset.active = String(activePinId === id);
       // 選中的永遠疊在最上層
       el.style.zIndex = activePinId === id ? "3" : "1";
+      el.dataset.flag = String(!!flaggedIds?.includes(id));
     });
-  }, [activePinId, pins, ready]);
+  }, [activePinId, flaggedIds, pins, ready]);
 
   // ---- 路線 ----
   useEffect(() => {
@@ -536,6 +580,7 @@ export default function GlobeMap({
     } else {
       target = { ...HOME_VIEW };
     }
+    if (view.kind === "point" && view.orbit) orbitAfter = true;
 
     const leg = view.kind === "point" ? view.leg : undefined;
     const next = view.kind === "point" ? view.next : undefined;
@@ -564,13 +609,15 @@ export default function GlobeMap({
       pathFrom[0] + (target.center[0] - pathFrom[0]) * t,
       pathFrom[1] + (target.center[1] - pathFrom[1]) * t,
     ];
-    if (src && kind) {
-      src.setData({
-        type: "Feature",
-        properties: {},
-        geometry: { type: "LineString", coordinates: Array.from({ length: 33 }, (_, i) => along(i / 32)) },
-      });
-    }
+    // 路線邊走邊畫：虛線跟在交通工具後面長出來
+    const drawTrail = (k: number, head?: LngLat) => {
+      if (!src) return;
+      const n = Math.max(1, Math.ceil(k * 32));
+      const coords = Array.from({ length: n + 1 }, (_, i) => along((i / n) * k));
+      if (head) coords[coords.length - 1] = head;
+      src.setData({ type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: coords } });
+    };
+    src?.setData({ type: "FeatureCollection", features: [] });
     const headingAt = (t: number) => bearingBetween(along(Math.min(t, 0.97)), along(Math.min(t + 0.03, 1)));
     let lastBearing = headingAt(0);
 
@@ -584,7 +631,7 @@ export default function GlobeMap({
 
     const duration = leg ? (kind === "flight" ? 5600 : 4200) : view.kind === "point" ? 2600 : 3600;
     let takeoffAt = 0;
-    // 遊覽車停在站點標記前約 48 像素（以到站時的縮放換算成公尺），不要蓋住站號
+    // 遊覽車停在站點標記前約 72 像素（以到站時的縮放換算成公尺），不要蓋住站號與小旗
     const metersPerPx = (40075016.686 * Math.cos((target.center[1] * Math.PI) / 180)) / (512 * 2 ** target.zoom);
     const meters = (a: LngLat, b: LngLat) =>
       Math.hypot((a[0] - b[0]) * 111320 * Math.cos((a[1] * Math.PI) / 180), (a[1] - b[1]) * 110540);
@@ -594,7 +641,7 @@ export default function GlobeMap({
       let hi = 1;
       for (let i = 0; i < 24; i++) {
         const mid = (lo + hi) / 2;
-        if (meters(along(mid), target.center) > 48 * metersPerPx) lo = mid;
+        if (meters(along(mid), target.center) > 72 * metersPerPx) lo = mid;
         else hi = mid;
       }
       busStopT = lo;
@@ -608,6 +655,7 @@ export default function GlobeMap({
       const air = Math.sin(Math.PI * Math.min(1, tt * 1.15));
       if (dist(here, target.center) > 0.02) lastBearing = bearingBetween(here, target.center);
       vehicle.place(here, lastBearing, air * 48, 0.8 + air * 0.55);
+      drawTrail(Math.min(1, Math.max(0, 1 - dist(here, target.center) / Math.max(dist(pathFrom, target.center), 1e-6))), here);
     };
 
     // 遊覽車：鏡頭自己沿示意路線跟車（拉遠 → 跟著開 → 拉近），車永遠在畫面中央、車頭跟著彎道轉
@@ -637,6 +685,7 @@ export default function GlobeMap({
         map.jumpTo({ center: along(k), zoom: z, pitch: lerp(p0, target.pitch, k), bearing: lerp(b0, target.bearing, k) });
         if (k < 0.985) lastBearing = headingAt(k);
         vehicle.place(along(Math.min(k, busStopT)), lastBearing, 0, 1);
+        drawTrail(Math.min(k, busStopT));
         if (tt < 1) raf = requestAnimationFrame(frame);
         else land();
       };

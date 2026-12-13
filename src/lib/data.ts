@@ -36,6 +36,8 @@ export type Spot = {
   note: string;
   /** Google 地圖「分享 → 嵌入地圖」的 iframe src；空字串代表尚未提供。 */
   streetViewEmbedUrl: string;
+  /** 夜景站：鏡頭到這裡時地圖自動切成夜晚色調 */
+  night?: boolean;
 };
 
 export type Tour = {
@@ -101,6 +103,8 @@ type PlaceRecord = {
   /** 座標為概略位置，上架前請再確認 */
   approx: boolean;
   streetViewEmbedUrl: string;
+  /** 夜景站：鏡頭到這裡時地圖自動切成夜晚色調 */
+  night?: boolean;
 };
 
 type ItineraryRecord = { day: number; title: string; stops: string[]; note?: string };
@@ -117,6 +121,8 @@ export type Stop = {
   kind: "airport" | "sight";
   approx: boolean;
   streetViewEmbedUrl: string;
+  /** 夜景站：鏡頭到這裡時地圖自動切成夜晚色調 */
+  night?: boolean;
   note?: string;
   /** 全程第幾站（地圖上的編號） */
   seq: number;
@@ -146,11 +152,12 @@ function resolvePlace(id: string): Omit<Stop, "seq" | "day"> | null {
       kind: "sight",
       approx: false,
       streetViewEmbedUrl: s.streetViewEmbedUrl,
+      night: s.night,
       note: s.note,
     };
   const p = places[id];
   if (!p) return null;
-  return { id, name: p.name, nameJa: p.nameJa, lngLat: p.lngLat, kind: p.kind, approx: p.approx, streetViewEmbedUrl: p.streetViewEmbedUrl };
+  return { id, name: p.name, nameJa: p.nameJa, lngLat: p.lngLat, kind: p.kind, approx: p.approx, streetViewEmbedUrl: p.streetViewEmbedUrl, night: p.night };
 }
 
 export function getRoute(tourId: string | null | undefined): RouteDay[] | null {

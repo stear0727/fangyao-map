@@ -123,7 +123,8 @@
       "bearing": 80
     },
     "note": "跑跑人看板、河岸霓虹與章魚燒。",
-    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!4v1797091067021!6m8!1m7!1sCAoSFkNJSE0wb2dLRUlDQWdJREUwTVNBREE.!2m2!1d34.66899207115153!2d135.5013092007173!3f0!4f0!5f0.4000000000000002"
+    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!4v1797091067021!6m8!1m7!1sCAoSFkNJSE0wb2dLRUlDQWdJREUwTVNBREE.!2m2!1d34.66899207115153!2d135.5013092007173!3f0!4f0!5f0.4000000000000002",
+    "night": true
   },
   {
     "id": "kuromon",
@@ -159,7 +160,8 @@
       "bearing": 30
     },
     "note": "兩棟大樓頂端相連的環形展望台。",
-    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!4v1797091102588!6m8!1m7!1sCAoSF0NJSE0wb2dLRUlDQWdJQ0VfNVdXNVFF!2m2!1d34.7053261018423!2d135.4896141178705!3f0!4f0!5f0.4000000000000002"
+    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!4v1797091102588!6m8!1m7!1sCAoSF0NJSE0wb2dLRUlDQWdJQ0VfNVdXNVFF!2m2!1d34.7053261018423!2d135.4896141178705!3f0!4f0!5f0.4000000000000002",
+    "night": true
   },
   {
     "id": "usj",

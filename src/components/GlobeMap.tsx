@@ -10,7 +10,20 @@ import {
 } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useRef, useState } from "react";
-import { HOME_VIEW, INTRO_VIEW, MAP_ATTRIBUTION, MAP_INKS, MAP_STYLE_HAS_ATTRIBUTION, MAP_STYLE_URL } from "@/config/map";
+import {
+  HOME_VIEW,
+  INTRO_VIEW,
+  MAP_ATTRIBUTION,
+  MAP_INKS,
+  MAP_STYLE_HAS_ATTRIBUTION,
+  MAP_STYLE_URL,
+  NIGHT_INKS,
+  TERRAIN_ATTRIBUTION,
+  TERRAIN_EXAGGERATION,
+  TERRAIN_TILES,
+  type MapInks,
+} from "@/config/map";
+import { playArrive, playTakeoff } from "@/lib/ambience";
 import type { Destination, LngLat } from "@/lib/data";
 
 setWorkerUrl(new URL("maplibre-gl/dist/maplibre-gl-worker.mjs", import.meta.url).toString());
@@ -47,6 +60,10 @@ type Props = {
   activePinId: string | null;
   lines: RouteLine[];
   view: ViewIntent;
+  /** 夜景色調（神戶港、道頓堀等夜景站） */
+  night: boolean;
+  /** 立體地形 */
+  terrain: boolean;
   onSelectDest: (slug: string) => void;
   onSelectPin: (id: string) => void;
   onGrid: (refs: GridRefs) => void;
@@ -64,6 +81,37 @@ function bearingBetween([lng1, lat1]: LngLat, [lng2, lat2]: LngLat) {
 // 機頭朝上（北）的飛機剪影
 const PLANE_SVG =
   '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>';
+
+/** 把印刷色套到 liberty 樣式上；白天與夜景共用同一套規則，只換顏色。 */
+function applyInks(map: MLMap, inks: MapInks) {
+  const paint = (layer: string, prop: Parameters<MLMap["setPaintProperty"]>[1], value: Parameters<MLMap["setPaintProperty"]>[2]) => {
+    if (map.getLayer(layer)) map.setPaintProperty(layer, prop, value);
+  };
+  const halo = inks.halo ?? "#ffffff";
+  paint("background", "background-color", inks.land);
+  paint("water", "fill-color", inks.water);
+  paint("park", "fill-color", inks.park);
+  paint("landcover_wood", "fill-color", inks.wood);
+  paint("building-3d", "fill-extrusion-color", inks.building3d);
+  paint("hillshade", "hillshade-highlight-color", inks === NIGHT_INKS ? "rgba(255,255,255,0.06)" : "rgba(255,255,255,0.45)");
+  paint("hillshade", "hillshade-shadow-color", inks === NIGHT_INKS ? "rgba(0,0,0,0.45)" : "rgba(26,26,26,0.3)");
+  for (const layer of map.getStyle().layers) {
+    const id = layer.id;
+    if (/^(landuse_|landcover_(grass|wetland|sand|ice))/.test(id) && layer.type === "fill") {
+      paint(id, "fill-color", inks.land);
+      paint(id, "fill-opacity", 1);
+    }
+    if (layer.type === "line" && /^(road_|bridge_|tunnel_)/.test(id) && !/rail/.test(id)) {
+      paint(id, "line-color", /casing/.test(id) ? inks.roadCasing : inks.road);
+    }
+    if (layer.type === "line" && /rail/.test(id)) paint(id, "line-color", inks.rail);
+    if (layer.type === "line" && /^boundary/.test(id)) paint(id, "line-color", inks.boundary);
+    if (layer.type === "symbol" && /^(label_|highway-name|airport|water_name|waterway_line_label)/.test(id)) {
+      paint(id, "text-color", /village|other|highway-name/.test(id) ? inks.labelMute : inks.label);
+      paint(id, "text-halo-color", halo);
+    }
+  }
+}
 
 function reducedMotion() {
   return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -86,6 +134,8 @@ export default function GlobeMap({
   activePinId,
   lines,
   view,
+  night,
+  terrain,
   onSelectDest,
   onSelectPin,
   onGrid,
@@ -160,39 +210,50 @@ export default function GlobeMap({
           ]);
         }
       }
-      const paint = (layer: string, prop: Parameters<MLMap["setPaintProperty"]>[1], value: Parameters<MLMap["setPaintProperty"]>[2]) => {
-        if (map.getLayer(layer)) map.setPaintProperty(layer, prop, value);
-      };
-      paint("background", "background-color", MAP_INKS.land);
-      paint("water", "fill-color", MAP_INKS.water);
-      paint("park", "fill-color", MAP_INKS.park);
-      paint("landcover_wood", "fill-color", MAP_INKS.wood);
-      paint("natural_earth", "raster-opacity", 0.35);
-      paint("building-3d", "fill-extrusion-color", MAP_INKS.building3d);
-      paint("building-3d", "fill-extrusion-opacity", 0.92);
+      if (map.getLayer("natural_earth")) map.setPaintProperty("natural_earth", "raster-opacity", 0.35);
+      if (map.getLayer("building-3d")) map.setPaintProperty("building-3d", "fill-extrusion-opacity", 0.92);
 
-      // 摺頁地圖印刷：地面統一一種紙色、道路白線灰邊、拿掉路線編號牌與店家圖示、地名用墨黑字
+      // 摺頁地圖印刷：拿掉路線編號牌與店家圖示，地名加白邊
       for (const layer of map.getStyle().layers) {
         const id = layer.id;
-        if (/^(landuse_|landcover_(grass|wetland|sand|ice))/.test(id) && layer.type === "fill") {
-          paint(id, "fill-color", MAP_INKS.land);
-          paint(id, "fill-opacity", 1);
-        }
         if (/^(poi_|highway-shield|road_shield|road_one_way)/.test(id)) {
           map.setLayoutProperty(id, "visibility", "none");
         }
-        if (layer.type === "line" && /^(road_|bridge_|tunnel_)/.test(id) && !/rail/.test(id)) {
-          paint(id, "line-color", /casing/.test(id) ? MAP_INKS.roadCasing : MAP_INKS.road);
-        }
-        if (layer.type === "line" && /rail/.test(id)) paint(id, "line-color", MAP_INKS.rail);
-        if (layer.type === "line" && /^boundary/.test(id)) paint(id, "line-color", MAP_INKS.boundary);
         if (layer.type === "symbol" && /^(label_|highway-name|airport)/.test(id)) {
-          paint(id, "text-color", /village|other|highway-name/.test(id) ? MAP_INKS.labelMute : MAP_INKS.label);
-          paint(id, "text-halo-color", "#ffffff");
-          paint(id, "text-halo-width", 1.6);
+          map.setPaintProperty(id, "text-halo-width", 1.6);
           if (id !== "airport") map.setLayoutProperty(id, "icon-image", "");
         }
       }
+
+      // 地勢：山的陰影（像摺頁地圖的暈渲）＋立體地形用的高程資料
+      map.addSource("terrain-dem", {
+        type: "raster-dem",
+        tiles: [TERRAIN_TILES],
+        encoding: "terrarium",
+        tileSize: 256,
+        maxzoom: 14,
+        attribution: TERRAIN_ATTRIBUTION,
+      });
+      map.addSource("hillshade-dem", {
+        type: "raster-dem",
+        tiles: [TERRAIN_TILES],
+        encoding: "terrarium",
+        tileSize: 256,
+        maxzoom: 14,
+        attribution: TERRAIN_ATTRIBUTION,
+      });
+      const firstRoad = map.getStyle().layers.find((l) => /^(road_|bridge_|tunnel_|building)/.test(l.id))?.id;
+      map.addLayer(
+        {
+          id: "hillshade",
+          type: "hillshade",
+          source: "hillshade-dem",
+          paint: { "hillshade-exaggeration": 0.35, "hillshade-illumination-anchor": "map" },
+        },
+        firstRoad,
+      );
+
+      applyInks(map, MAP_INKS);
 
       // 行程路線：白邊 + 每天一色
       map.addSource("route", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
@@ -403,6 +464,20 @@ export default function GlobeMap({
     layout();
   }, [pins, activePinId, ready]);
 
+  // ---- 立體地形 ----
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !ready) return;
+    map.setTerrain(terrain ? { source: "terrain-dem", exaggeration: TERRAIN_EXAGGERATION } : null);
+  }, [terrain, ready]);
+
+  // ---- 夜景色調 ----
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !ready) return;
+    applyInks(map, night ? NIGHT_INKS : MAP_INKS);
+  }, [night, ready]);
+
   // ---- 鏡頭 ----
   useEffect(() => {
     const map = mapRef.current;
@@ -491,13 +566,17 @@ export default function GlobeMap({
     let offLand = () => {};
     const timer = window.setTimeout(
       () => {
-        if (showPlane) map.on("move", onFlyMove);
+        if (showPlane) {
+          map.on("move", onFlyMove);
+          playTakeoff();
+        }
         // 只認這次飛行自己的 moveend；打斷環繞時 MapLibre 也會發 moveend，不能當成降落
         const flight = Symbol("flight");
         const onLand = (e: object) => {
           if ((e as { flight?: symbol }).flight !== flight) return;
           map.off("moveend", onLand);
           hidePlane();
+          if (view.kind !== "home") playArrive();
           src?.setData({ type: "FeatureCollection", features: [] });
           if (orbitAfter) {
             orbiting.current = true;
@@ -557,12 +636,22 @@ export default function GlobeMap({
         ref={containerRef}
         className="h-full w-full"
         style={{
-          backgroundColor: MAP_INKS.land,
+          backgroundColor: night ? NIGHT_INKS.land : MAP_INKS.land,
+          transition: "background-color 600ms ease",
           backgroundImage:
             cell > 0
               ? `linear-gradient(var(--color-rule) 1px, transparent 1px), linear-gradient(90deg, var(--color-rule) 1px, transparent 1px)`
               : undefined,
           backgroundSize: cell ? `${cell}px ${cell}px` : undefined,
+        }}
+      />
+      {/* 夜景站的黃昏天色：地圖傾斜時從天際線透出來 */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 h-2/5 transition-opacity duration-700"
+        style={{
+          opacity: night ? 1 : 0,
+          background: "linear-gradient(to bottom, rgba(243,120,74,0.42), rgba(120,70,140,0.22) 45%, transparent)",
         }}
       />
       {/* 格線尺：上緣字母、左緣數字 */}

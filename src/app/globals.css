@@ -67,6 +67,12 @@ a {
   font-size: 11px;
   background: rgb(255 255 255 / 0.85) !important;
 }
+/* 手機上地圖等於螢幕寬：來源標示不要壓到右下角的縮放與氣氛按鈕 */
+@media (max-width: 1023px) {
+  .maplibregl-ctrl-attrib {
+    max-width: calc(100vw - 72px);
+  }
+}
 .maplibregl-ctrl-attrib a {
   color: var(--color-ink-soft);
 }

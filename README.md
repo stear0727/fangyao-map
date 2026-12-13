@@ -33,3 +33,15 @@ npm run build    # 正式版建置
 ## 待辦
 
 見 [docs/streetview-todo.md](docs/streetview-todo.md)（街景網址）與 SPEC.md 第八節。
+
+## 氣氛特效
+
+地圖右下角（縮放鈕上方）有三個開關，設定會存在使用者的瀏覽器裡：
+
+| 開關 | 預設 | 說明 |
+|---|---|---|
+| 季節飄落 | 開（系統「減少動態效果」時關） | 行程標題有「楓／紅葉」飄楓葉、「櫻」飄櫻花、「雪／冬」下雪；其他依日本當月：3–4 月櫻花、10–11 月楓葉、12–2 月下雪。桌機 14 片、手機 8 片。程式：`src/lib/ambience.ts`、`src/components/SeasonFx.tsx` |
+| 立體地形 | 開 | 進入目的地或行程後啟用（地球全景不載入），放大 1.5 倍。地勢陰影一直都在。資料：AWS Terrain Tiles，不需金鑰；來源標示 `TERRAIN_ATTRIBUTION` 在 `src/config/map.ts` |
+| 音效 | 關 | 起飛風聲、到站鈴聲，用瀏覽器即時合成，沒有音檔 |
+
+**夜景色調**：資料裡標 `"night": true` 的站，鏡頭到站時地圖切成夜晚色調（暖黃路燈、深藍建築、黃昏天色）。目前是道頓堀、梅田空中庭園（`data/spots.json`）與 MOSAIC 摩塞克廣場（`data/places.json`）。要加其他站，在該筆資料加上 `"night": true`。

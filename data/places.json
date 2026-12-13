@@ -217,7 +217,8 @@
     ],
     "kind": "sight",
     "approx": false,
-    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300015!5m2!1szh-TW!2stw!6m8!1m7!1sCAoSF0NJSE0wb2dLRUlDQWdJRE1odDJxNmdF!2m2!1d34.6789717!2d135.1853217!3f116!4f0!5f0.7820865974627469"
+    "streetViewEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1szh-TW!2stw!4v1797091300015!5m2!1szh-TW!2stw!6m8!1m7!1sCAoSF0NJSE0wb2dLRUlDQWdJRE1odDJxNmdF!2m2!1d34.6789717!2d135.1853217!3f116!4f0!5f0.7820865974627469",
+    "night": true
   },
   "kikumasamune": {
     "name": "菊正宗酒造記念館",

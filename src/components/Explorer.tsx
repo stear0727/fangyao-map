@@ -18,6 +18,9 @@ import RoutePanel from "./RoutePanel";
 import IndexTabs from "./IndexTabs";
 import TourPlayer from "./TourPlayer";
 import StreetViewDialog, { type StreetViewTarget } from "./StreetViewDialog";
+import SeasonFx from "./SeasonFx";
+import AmbienceControls from "./AmbienceControls";
+import { loadPrefs, savePrefs, seasonFor, setSoundEnabled, type AmbiencePrefs } from "@/lib/ambience";
 
 const GlobeMap = dynamic(() => import("./GlobeMap"), {
   ssr: false,
@@ -43,6 +46,8 @@ export default function Explorer() {
   const [unsupported, setUnsupported] = useState(false);
   const [mapSmall, setMapSmall] = useState(false);
   const panelRef = useRef<HTMLElement>(null);
+  /** 氣氛特效的開關（伺服器端先用預設值，載入後再讀使用者存的設定） */
+  const [prefs, setPrefs] = useState<AmbiencePrefs>({ fx: false, terrain: true, sound: false });
 
   const dest = getDestination(destSlug);
   const destSpots = useMemo(() => (dest ? spotsOf(dest.slug) : []), [dest]);
@@ -51,6 +56,31 @@ export default function Explorer() {
   const route = useMemo(() => getRoute(tourId), [tourId]);
   const routeStops = useMemo(() => route?.flatMap((d) => d.stops) ?? [], [route]);
   const focusStop = routeStops.find((s) => s.seq === focusSeq) ?? null;
+  // 行程有楓紅主題就飄楓葉，否則依日本當季（月份要在瀏覽器端算，避免與預先產生的頁面不一致）
+  const [now, setNow] = useState<Date | null>(null);
+  const season = now ? seasonFor(tour?.title, now) : null;
+  const night = !!(route ? focusStop?.night : spot?.night);
+
+  useEffect(() => {
+    /* eslint-disable react-hooks/set-state-in-effect -- 讀瀏覽器才有的資料（儲存的偏好、當下日期），只在載入時一次 */
+    setPrefs(loadPrefs());
+    setNow(new Date());
+    /* eslint-enable react-hooks/set-state-in-effect */
+  }, []);
+
+  // 上次開了音效：瀏覽器要等使用者第一次點擊才允許出聲
+  useEffect(() => {
+    if (!prefs.sound) return;
+    const wake = () => setSoundEnabled(true);
+    window.addEventListener("pointerdown", wake, { once: true });
+    return () => window.removeEventListener("pointerdown", wake);
+  }, [prefs.sound]);
+
+  const changePrefs = useCallback((p: AmbiencePrefs) => {
+    setSoundEnabled(p.sound);
+    setPrefs(p);
+    savePrefs(p);
+  }, []);
 
   // 從網址還原（?d=kyoto&s=kiyomizu 或 ?d=kyoto&t=510965&day=2），方便分享
   useEffect(() => {
@@ -274,11 +304,15 @@ export default function Explorer() {
             activePinId={activePinId}
             lines={lines}
             view={view}
+            night={night}
+            terrain={prefs.terrain && (!!dest || !!route)}
             onSelectDest={selectDest}
             onSelectPin={onSelectPin}
             onGrid={setGrid}
             onUnsupported={onUnsupported}
           />
+          <SeasonFx season={prefs.fx ? season : null} />
+          <AmbienceControls prefs={prefs} season={season} onChange={changePrefs} />
           <IndexTabs active={destSlug} onSelect={selectDest} />
           {walk !== "off" && route && focusStop && (
             <TourPlayer

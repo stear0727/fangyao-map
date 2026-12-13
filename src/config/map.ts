@@ -43,3 +43,32 @@ export const MAP_INKS = {
   labelMute: "#5a5f58",
   boundary: "#8a8f87",
 };
+
+export type MapInks = typeof MAP_INKS & { halo?: string };
+
+/** 夜景色調：神戶港、道頓堀這類夜景站自動切換。道路改成路燈的暖黃色。 */
+export const NIGHT_INKS: MapInks = {
+  land: "#1c2333",
+  water: "#0e2238",
+  park: "#1f2b2b",
+  wood: "#1f2b2b",
+  building3d: "#2e3858",
+  road: "#d9a54a",
+  roadCasing: "#3a3f52",
+  rail: "#5a6070",
+  label: "#f4ecd8",
+  labelMute: "#b9b2a2",
+  boundary: "#6b6f80",
+  halo: "#141b2b",
+};
+
+/**
+ * 立體地形：AWS Open Data 上的 Terrain Tiles（terrarium 格式），公開、不需要金鑰、不限商用。
+ * 授權要求標示原始資料來源。日本地區來自全球資料：USGS 的 SRTM／GMTED2010 與 NOAA 的 ETOPO1
+ * （依 tilezen/joerd attribution.md，2026-12 查證）。換地形資料時要一起改這段標示。
+ */
+export const TERRAIN_TILES = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png";
+export const TERRAIN_ATTRIBUTION =
+  '地形 <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noopener">USGS SRTM／GMTED2010、NOAA ETOPO1</a>';
+/** 地勢放大倍數：讓嵐山、由布院、阿蘇的山看得出起伏，又不會誇張到變形 */
+export const TERRAIN_EXAGGERATION = 1.5;
